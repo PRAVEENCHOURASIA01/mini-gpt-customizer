@@ -1,0 +1,113 @@
+import argparse
+import datetime
+import os
+import sys
+import yaml
+import torch
+from minigpt.autoconfig import autoconfigure_pipeline
+from minigpt.data import clean_text, compute_statistics, load_text, split_text
+from minigpt.evaluate import evaluate_model
+from minigpt.generate import generate
+from minigpt.model import MiniGPT
+from minigpt.tokenizer import BPETokenizer
+from minigpt.train import TextDataset, Trainer, load_checkpoint
+
+def select_device() -> torch.device:
+    os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
+    if torch.backends.mps.is_available() and torch.backends.mps.is_built():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+def run_pipeline(data_path: str, run_name: str) -> str:
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    full_run_name = f"{timestamp}_{run_name}"
+    run_dir = os.path.join("runs", full_run_name)
+    os.makedirs(run_dir, exist_ok=True)
+
+    raw_text = load_text(data_path)
+    cleaned = clean_text(raw_text)
+    stats = compute_statistics(cleaned)
+    decision = autoconfigure_pipeline(stats)
+
+    config_dump = {
+        "dataset_tier": decision.dataset_tier,
+        "reasoning": decision.reasoning,
+        "model_config": decision.gpt_config.__dict__,
+        "train_config": decision.train_config.__dict__,
+    }
+    with open(os.path.join(run_dir, "config.yaml"), "w", encoding="utf-8") as f:
+        yaml.dump(config_dump, f, sort_keys=False)
+
+    train_text, val_text, test_text = split_text(cleaned)
+
+    tokenizer = BPETokenizer()
+    tokenizer.train(train_text, target_vocab_size=decision.vocab_size)
+    tokenizer_path = os.path.join(run_dir, "tokenizer.json")
+    tokenizer.save(tokenizer_path)
+
+    train_tokens = tokenizer.encode(train_text)
+    val_tokens = tokenizer.encode(val_text)
+    test_tokens = tokenizer.encode(test_text)
+
+    seq_len = decision.gpt_config.max_seq_len
+    train_dataset = TextDataset(train_tokens, seq_len=seq_len)
+    val_dataset = TextDataset(val_tokens, seq_len=seq_len)
+    test_dataset = TextDataset(test_tokens, seq_len=seq_len)
+
+    actual_vocab_size = tokenizer.vocab_size
+    decision.gpt_config.vocab_size = actual_vocab_size
+    model = MiniGPT(decision.gpt_config)
+
+    device = select_device()
+    trainer = Trainer(
+        model=model,
+        train_dataset=train_dataset,
+        val_dataset=val_dataset,
+        train_config=decision.train_config,
+        run_dir=run_dir,
+        device=device,
+    )
+    history = trainer.train()
+
+    eval_result = evaluate_model(model, test_dataset, batch_size=decision.train_config.batch_size, device=device)
+
+    sample_prompts = ["The", "To be", "In the beginning"]
+    generations = {}
+    for p in sample_prompts:
+        generations[p] = {
+            "t0.2": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.2, device=device),
+            "t0.8": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.8, device=device),
+        }
+
+    return full_run_name
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="mini-gpt-customizer CLI")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    run_parser = subparsers.add_parser("run", help="Execute complete automated pipeline")
+    run_parser.add_argument("--data", type=str, required=True, help="Path to plaintext dataset")
+    run_parser.add_argument("--name", type=str, required=True, help="Run name identifier")
+
+    gen_parser = subparsers.add_parser("generate", help="Generate text from a run checkpoint")
+    gen_parser.add_argument("--run", type=str, required=True, help="Run directory or identifier")
+    gen_parser.add_argument("--prompt", type=str, required=True, help="Input prompt text")
+    gen_parser.add_argument("--temperature", type=float, default=0.8, help="Sampling temperature")
+
+    args = parser.parse_args()
+
+    if args.command == "run":
+        run_pipeline(args.data, args.name)
+    elif args.command == "generate":
+        target_dir = args.run if os.path.exists(args.run) else os.path.join("runs", args.run)
+        tok_path = os.path.join(target_dir, "tokenizer.json")
+        tokenizer = BPETokenizer.load(tok_path)
+        ckpts = sorted(os.listdir(os.path.join(target_dir, "checkpoints")))
+        latest_ckpt = os.path.join(target_dir, "checkpoints", ckpts[-1])
+        device = select_device()
+        model, _, _, _, _, _ = load_checkpoint(latest_ckpt, device)
+        out = generate(model, tokenizer, prompt=args.prompt, temperature=args.temperature, device=device)
+        print(out)
+
+if __name__ == "__main__":
+    main()
