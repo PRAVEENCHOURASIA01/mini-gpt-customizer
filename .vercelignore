@@ -7,5 +7,6 @@ docs
 notebooks
 runs
 data
+src
 *.pt
 *.onnx
