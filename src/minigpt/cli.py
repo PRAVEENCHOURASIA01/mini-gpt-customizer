@@ -10,6 +10,7 @@ from minigpt.evaluate import evaluate_model
 from minigpt.generate import generate
 from minigpt.model import MiniGPT
 from minigpt.tokenizer import BPETokenizer
+from minigpt.report import generate_model_card, generate_notebook, generate_report
 from minigpt.train import TextDataset, Trainer, load_checkpoint
 
 def select_device() -> torch.device:
@@ -75,9 +76,18 @@ def run_pipeline(data_path: str, run_name: str) -> str:
     generations = {}
     for p in sample_prompts:
         generations[p] = {
-            "t0.2": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.2, device=device),
-            "t0.8": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.8, device=device),
+            "0.2": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.2, device=device),
+            "0.8": generate(model, tokenizer, prompt=p, max_new_tokens=30, temperature=0.8, device=device),
         }
+
+    nb_path = os.path.join("notebooks", f"{full_run_name}.ipynb")
+    generate_notebook(full_run_name, stats, config_dump, eval_result, generations, nb_path)
+
+    report_path = os.path.join("docs", full_run_name, "report.md")
+    generate_report(full_run_name, stats, config_dump, eval_result, report_path)
+
+    model_card_path = os.path.join("docs", full_run_name, "model_card.md")
+    generate_model_card(full_run_name, stats, config_dump, eval_result, model_card_path)
 
     return full_run_name
 
