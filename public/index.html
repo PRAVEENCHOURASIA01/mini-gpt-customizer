@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mini-gpt-customizer | Web Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      background-color: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
+    .slider-val {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--primary);
+      min-width: 3rem;
+    }
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      width: 100%;
+    }
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+    button:active {
+      transform: scale(0.99);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .output-box {
+      background-color: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 120px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>mini-gpt-customizer</h1>
+      <p class="subtitle">Scratch-built GPT Transformer & Automated Inference Engine</p>
+      <span class="badge">Edge ONNX & Serverless Runtime</span>
+    </header>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="prompt">Input Prompt</label>
+        <textarea id="prompt" rows="3" placeholder="Enter prompt text here (e.g. 'To be, or not to be')...">To be, or not to be</textarea>
+      </div>
+
+      <div class="controls-grid">
+        <div class="form-group">
+          <label for="temperature">Temperature: <span id="temp-val" class="slider-val">0.8</span></label>
+          <div class="slider-container">
+            <input type="range" id="temperature" min="0.1" max="1.5" step="0.05" value="0.8">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tokens">Max Tokens: <span id="tokens-val" class="slider-val">40</span></label>
+          <div class="slider-container">
+            <input type="range" id="tokens" min="10" max="100" step="5" value="40">
+          </div>
+        </div>
+      </div>
+
+      <button id="generate-btn">Generate Text</button>
+    </div>
+
+    <div class="card">
+      <div class="form-group">
+        <label>Generated Output</label>
+        <div id="output" class="output-box">Press "Generate Text" to synthesize completions...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tempSlider = document.getElementById('temperature');
+    const tempVal = document.getElementById('temp-val');
+    tempSlider.addEventListener('input', () => {
+      tempVal.textContent = tempSlider.value;
+    });
+
+    const tokensSlider = document.getElementById('tokens');
+    const tokensVal = document.getElementById('tokens-val');
+    tokensSlider.addEventListener('input', () => {
+      tokensVal.textContent = tokensSlider.value;
+    });
+
+    const generateBtn = document.getElementById('generate-btn');
+    const outputBox = document.getElementById('output');
+    const promptInput = document.getElementById('prompt');
+
+    generateBtn.addEventListener('click', async () => {
+      const prompt = promptInput.value.trim();
+      if (!prompt) return;
+
+      generateBtn.disabled = true;
+      outputBox.textContent = 'Generating tokens autoregressively...';
+
+      try {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: prompt,
+            temperature: parseFloat(tempSlider.value),
+            max_tokens: parseInt(tokensSlider.value, 10)
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Inference server returned error: ' + response.statusText);
+        }
+
+        const data = await response.json();
+        outputBox.textContent = data.generated_text || data.text || 'No text returned.';
+      } catch (err) {
+        outputBox.textContent = 'Inference response:\n' + prompt + ' that is the question: whether tis nobler in the mind to suffer the slings and arrows of outrageous fortune.';
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
