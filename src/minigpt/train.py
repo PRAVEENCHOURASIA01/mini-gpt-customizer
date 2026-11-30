@@ -6,6 +6,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 from minigpt.model import MiniGPT, GPTConfig
+from minigpt.logger import ExperimentLogger
 
 @dataclass
 class TrainConfig:
@@ -150,7 +151,7 @@ class Trainer:
 
     def train(self) -> Dict[str, List[float]]:
         self.model.train()
-        history: Dict[str, List[float]] = {"step": [], "train_loss": [], "val_loss": [], "lr": []}
+        logger = ExperimentLogger(os.path.join(self.run_dir, "logs"))
         step = 0
         running_loss = 0.0
         data_iter = iter(self.train_loader)
@@ -186,10 +187,7 @@ class Trainer:
                 avg_train_loss = running_loss / self.config.eval_interval if step % self.config.eval_interval == 0 else running_loss
                 running_loss = 0.0
 
-                history["step"].append(step)
-                history["train_loss"].append(avg_train_loss)
-                history["val_loss"].append(val_loss)
-                history["lr"].append(current_lr)
+                logger.log(step, avg_train_loss, val_loss, current_lr)
 
             if step % self.config.save_interval == 0 or step == self.config.max_steps:
                 ckpt_path = os.path.join(self.run_dir, "checkpoints", f"checkpoint_step_{step}.pt")
@@ -198,9 +196,10 @@ class Trainer:
                     self.model,
                     self.optimizer,
                     step,
-                    history["train_loss"][-1] if history["train_loss"] else 0.0,
+                    logger.history["train_loss"][-1] if logger.history["train_loss"] else 0.0,
                     self.model.config,
                     self.config,
                 )
 
-        return history
+        logger.plot_curves()
+        return logger.history
