@@ -10,6 +10,7 @@ from minigpt.evaluate import evaluate_model
 from minigpt.generate import generate
 from minigpt.model import MiniGPT
 from minigpt.tokenizer import BPETokenizer
+from minigpt.export import benchmark_export, export_to_onnx, update_manifest
 from minigpt.report import generate_model_card, generate_notebook, generate_report
 from minigpt.train import TextDataset, Trainer, load_checkpoint
 
@@ -88,6 +89,20 @@ def run_pipeline(data_path: str, run_name: str) -> str:
 
     model_card_path = os.path.join("docs", full_run_name, "model_card.md")
     generate_model_card(full_run_name, stats, config_dump, eval_result, model_card_path)
+
+    export_dir = os.path.join(run_dir, "export")
+    fp32_onnx, int8_onnx = export_to_onnx(model, export_dir, seq_len=min(64, seq_len))
+    export_bench = benchmark_export(model, fp32_onnx, int8_onnx, seq_len=min(64, seq_len))
+
+    manifest_path = os.path.join("runs", "manifest.json")
+    update_manifest(
+        manifest_path=manifest_path,
+        run_name=full_run_name,
+        date_str=datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        dataset=data_path,
+        perplexity=eval_result.perplexity,
+        export_path=int8_onnx,
+    )
 
     return full_run_name
 
