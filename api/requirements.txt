@@ -1,0 +1,1 @@
+# Vercel Deployment Requirements (Zero-heavy dependencies for Serverless)
