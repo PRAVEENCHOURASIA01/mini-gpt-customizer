@@ -3,240 +3,2237 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mini-gpt-customizer | Web Demo</title>
+  <title>mini-gpt-customizer</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-main: #212121;
+      --bg-sidebar: #171717;
+      --bg-surface: #2a2a2a;
+      --bg-elevated: #2f2f2f;
+      --bg-hover: #2c2c2c;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #ececec;
+      --text-secondary: #b4b4b4;
+      --text-muted: #8e8e8e;
+      --accent: #10a37f;
+      --accent-hover: #0e8c6d;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --sidebar-width: 270px;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      padding: 6px 8px;
+    }
+
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #10a37f, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sidebar-actions {
+      padding: 0 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-cta {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      text-align: left;
+    }
+
+    .sidebar-cta:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .sidebar-cta.primary {
+      background: rgba(16, 163, 127, 0.14);
+      border-color: rgba(16, 163, 127, 0.35);
+      color: #5eead4;
+    }
+
+    .sidebar-cta.primary:hover {
+      background: rgba(16, 163, 127, 0.24);
+    }
+
+    .nav-section {
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 8px 8px 4px;
+    }
+
+    .nav-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .runs-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 12px 12px;
+    }
+
+    .run-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 3px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .run-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .run-item.active {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+    }
+
+    .run-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .run-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ppl-tag {
+      background: rgba(16, 163, 127, 0.15);
+      color: #5eead4;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .engine-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .engine-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .engine-dot.offline {
+      background: var(--amber);
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar {
+      height: 54px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .model-select {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      max-width: 280px;
+    }
+
+    .model-select:hover, .model-select:focus {
+      background: var(--bg-surface);
+      border-color: var(--border);
+    }
+
+    .model-select option {
+      background: #1e1e1e;
+      color: var(--text-primary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .view-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      height: calc(100vh - 54px);
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 16px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      max-width: 640px;
+      padding: 20px;
+    }
+
+    .empty-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10a37f, #3b82f6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .empty-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .empty-subtitle {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .starter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .starter-card:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .starter-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .starter-card span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .msg-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble-user {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 18px;
+      max-width: 78%;
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .msg-assistant {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .assistant-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .assistant-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .assistant-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: var(--text-primary);
+    }
+
+    .assistant-meta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-action {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .meta-action:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .composer-wrapper {
+      padding: 8px 16px 20px;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2rem 1rem;
+      flex-shrink: 0;
     }
-    .container {
+
+    .composer-box {
       width: 100%;
-      max-width: 800px;
+      max-width: 780px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
     }
-    header {
-      text-align: center;
-      margin-bottom: 1rem;
+
+    .composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.5;
+      resize: none;
+      max-height: 160px;
     }
-    h1 {
-      font-size: 2.25rem;
+
+    .composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .composer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text-primary);
+      color: #111;
       font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
     }
-    p.subtitle {
+
+    .send-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .send-btn:not(:disabled):hover {
+      opacity: 0.9;
+      transform: scale(1.04);
+    }
+
+    .composer-hint {
+      font-size: 11px;
       color: var(--text-muted);
-      font-size: 1rem;
+      margin-top: 8px;
+      text-align: center;
     }
+
+    .page-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .page-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .page-desc {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
     .card {
-      background-color: var(--card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      padding: 18px;
     }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-    label {
-      font-size: 0.875rem;
+
+    .card-title {
+      font-size: 14px;
       font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      margin-bottom: 6px;
     }
-    textarea, input[type="text"] {
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 12px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(16, 163, 127, 0.07);
+    }
+
+    .sample-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .code-textarea, .select-input {
       width: 100%;
-      background-color: #0b1120;
+      background: #181818;
       border: 1px solid var(--border);
       border-radius: 8px;
-      color: var(--text);
-      padding: 0.75rem 1rem;
-      font-size: 1rem;
+      color: var(--text-primary);
+      padding: 9px 12px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.2s;
+      font-family: inherit;
     }
-    textarea:focus, input[type="text"]:focus {
-      border-color: var(--primary);
+
+    .text-input:focus, .code-textarea:focus, .select-input:focus {
+      border-color: var(--accent);
     }
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+
+    .code-textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.5;
     }
-    .slider-container {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
-    }
-    .slider-val {
-      font-family: monospace;
-      font-size: 0.9rem;
-      color: var(--primary);
-      min-width: 3rem;
-    }
-    button {
-      background-color: var(--primary);
-      color: white;
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 0.85rem 1.5rem;
-      font-size: 1rem;
+      padding: 10px 18px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s;
     }
-    button:hover {
-      background-color: var(--primary-hover);
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
-    button:active {
-      transform: scale(0.99);
-    }
-    button:disabled {
-      opacity: 0.6;
+
+    .btn-primary:disabled {
+      opacity: 0.5;
       cursor: not-allowed;
     }
-    .output-box {
-      background-color: #0b1120;
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1rem;
-      min-height: 120px;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
+
+    .btn-secondary:hover {
+      background: #383838;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .md-body {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .md-body h1, .md-body h2, .md-body h3 {
+      margin: 14px 0 8px;
       font-weight: 600;
-      background-color: rgba(59, 130, 246, 0.15);
-      color: var(--primary);
-      margin-top: 0.5rem;
+    }
+
+    .md-body h1 { font-size: 19px; }
+    .md-body h2 { font-size: 15.5px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .md-body h3 { font-size: 14px; color: #5eead4; }
+    .md-body p { margin-bottom: 10px; color: var(--text-secondary); }
+    .md-body ul { margin: 6px 0 12px 20px; color: var(--text-secondary); }
+    .md-body li { margin-bottom: 4px; }
+    .md-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 6px 12px;
+      margin: 8px 0;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 6px 6px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .md-body code {
+      background: rgba(255,255,255,0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pre-block {
+      background: #161616;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      color: #d4d4d4;
+    }
+
+    .nb-cell {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .nb-cell-head {
+      background: rgba(255,255,255,0.04);
+      padding: 4px 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nb-cell-body {
+      padding: 12px;
+    }
+
+    .chart-box {
+      width: 100%;
+      min-height: 220px;
+      background: #181818;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #161616;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: rgba(16, 163, 127, 0.12);
+      border: 1px solid rgba(16, 163, 127, 0.3);
+      color: #5eead4;
+      display: none;
+    }
+
+    .status-banner.error {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+      }
+      .grid-2, .grid-4, .starter-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>mini-gpt-customizer</h1>
-      <p class="subtitle">Scratch-built GPT Transformer & Automated Inference Engine</p>
-      <span class="badge">Edge ONNX & Serverless Runtime</span>
-    </header>
-
-    <div class="card">
-      <div class="form-group">
-        <label for="prompt">Input Prompt</label>
-        <textarea id="prompt" rows="3" placeholder="Enter prompt text here (e.g. 'To be, or not to be')...">To be, or not to be</textarea>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-pill">
+          <div class="brand-logo">MG</div>
+          <span>mini-gpt</span>
+        </div>
+        <button id="collapse-sidebar-btn" class="icon-btn" title="Toggle sidebar">&#9776;</button>
       </div>
 
-      <div class="controls-grid">
-        <div class="form-group">
-          <label for="temperature">Temperature: <span id="temp-val" class="slider-val">0.8</span></label>
-          <div class="slider-container">
-            <input type="range" id="temperature" min="0.1" max="1.5" step="0.05" value="0.8">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="tokens">Max Tokens: <span id="tokens-val" class="slider-val">40</span></label>
-          <div class="slider-container">
-            <input type="range" id="tokens" min="10" max="100" step="5" value="40">
-          </div>
-        </div>
+      <div class="sidebar-actions">
+        <button id="new-chat-btn" class="sidebar-cta">
+          <span>+</span>
+          <span>New Chat</span>
+        </button>
+        <button id="goto-train-btn" class="sidebar-cta primary">
+          <span>&#9889;</span>
+          <span>Train New Dataset</span>
+        </button>
       </div>
 
-      <button id="generate-btn">Generate Text</button>
+      <div class="nav-section">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-view="chat">
+          <span>&#128172;</span>
+          <span>Chat & Inference</span>
+        </button>
+        <button class="nav-item" data-view="train">
+          <span>&#128218;</span>
+          <span>Dataset & Training</span>
+        </button>
+        <button class="nav-item" data-view="results">
+          <span>&#128202;</span>
+          <span>Results, Notebook & Docs</span>
+        </button>
+        <button class="nav-item" data-view="ablation">
+          <span>&#129514;</span>
+          <span>Ablation & Architecture</span>
+        </button>
+      </div>
+
+      <div class="nav-label" style="padding: 8px 20px 4px;">Trained Models</div>
+      <div id="runs-list" class="runs-scroll"></div>
+
+      <div class="sidebar-footer">
+        <div id="engine-pill" class="engine-pill" title="Configure backend runtime">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <span id="engine-dot" class="engine-dot"></span>
+            <span id="engine-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Connecting...</span>
+          </div>
+          <span style="color:var(--text-muted);font-size:11px;">&#9881;</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn" title="Open sidebar" style="display:none;">&#9776;</button>
+          <select id="model-select" class="model-select"></select>
+        </div>
+        <div class="topbar-right">
+          <button id="params-btn" class="chip-btn">&#9881; Sampling: <span id="sampling-badge">T=0.8</span></button>
+          <button id="view-docs-shortcut" class="chip-btn">&#128196; Model Docs</button>
+        </div>
+      </header>
+
+      <section id="view-chat" class="view-panel active">
+        <div id="chat-scroll" class="chat-scroll">
+          <div id="chat-container" class="chat-container"></div>
+        </div>
+        <div class="composer-wrapper">
+          <div class="composer-box">
+            <textarea id="chat-input" class="composer-input" rows="1" placeholder="Enter a prompt to continue text with your trained mini-GPT..."></textarea>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <span class="mini-pill">Temp: <strong id="pill-temp">0.8</strong></span>
+                <span class="mini-pill">Max tokens: <strong id="pill-tokens">40</strong></span>
+                <span class="mini-pill">Top-K: <strong id="pill-topk">40</strong></span>
+                <span class="mini-pill">KV Cache: <strong id="pill-cache">ON</strong></span>
+              </div>
+              <button id="send-btn" class="send-btn" title="Generate">&#8593;</button>
+            </div>
+          </div>
+          <div class="composer-hint">mini-gpt-customizer runs autoregressive decoding from your selected dataset checkpoint.</div>
+        </div>
+      </section>
+
+      <section id="view-train" class="view-panel">
+        <div class="page-scroll">
+          <div class="page-inner">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Dataset & Training Studio</h1>
+                <p class="page-desc">Upload your own .txt database, inspect cleaned token stats, review Auto-Config decisions, and train a custom model.</p>
+              </div>
+              <button id="start-train-btn" class="btn-primary">&#9654; Train Model Now</button>
+            </div>
+
+            <div id="train-status-banner" class="status-banner"></div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title">
+                  <span>1. Input Dataset</span>
+                  <span id="dataset-file-label" style="font-size:11px;color:var(--text-muted);">custom_corpus.txt</span>
+                </div>
+
+                <div id="dropzone" class="dropzone">
+                  <input id="file-input" type="file" accept=".txt,.md,.csv,.py" multiple style="display:none;">
+                  <div style="font-weight:500;margin-bottom:4px;">Drop .txt files here or click to browse</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">Supports single or multiple text files merged automatically</div>
+                </div>
+
+                <div class="field-label">Or load a sample corpus:</div>
+                <div class="sample-pills">
+                  <button class="btn-secondary sample-btn" data-sample="shakespeare">Tiny Shakespeare</button>
+                  <button class="btn-secondary sample-btn" data-sample="iot_systems">IoT & Embedded Notes</button>
+                  <button class="btn-secondary sample-btn" data-sample="python_code">Python & PyTorch</button>
+                </div>
+
+                <label class="field-label" for="dataset-textarea">Dataset Text Content</label>
+                <textarea id="dataset-textarea" class="code-textarea" placeholder="Paste your training text corpus here (minimum 40 characters)..."></textarea>
+              </div>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="card-title" style="margin-bottom:0;">
+                  <span>2. Auto-Config & Hyperparameters</span>
+                  <span id="tier-badge" class="ppl-tag">auto</span>
+                </div>
+
+                <div>
+                  <label class="field-label" for="run-name-input">Run Identifier Name</label>
+                  <input id="run-name-input" class="text-input" type="text" value="my_custom_gpt">
+                </div>
+
+                <div class="grid-2" style="gap:10px;">
+                  <div class="stat-card">
+                    <div class="stat-label">Characters</div>
+                    <div id="prof-chars" class="stat-value">0</div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="stat-label">Words / Est. Tokens</div>
+                    <div id="prof-words" class="stat-value">0</div>
+                  </div>
+                </div>
+
+                <div id="autoconfig-reason" style="font-size:12px;color:var(--text-secondary);background:#181818;padding:10px;border-radius:8px;border:1px solid var(--border);">
+                  Load or paste a dataset to calculate optimal model size, layers, context window, and BPE vocabulary.
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span class="field-label" style="margin:0;">Override Auto-Config Parameters</span>
+                  <input id="override-toggle" type="checkbox">
+                </div>
+
+                <div id="override-fields" class="grid-2" style="gap:10px;display:none;">
+                  <div>
+                    <label class="field-label">Layers</label>
+                    <input id="ov-layers" class="text-input" type="number" min="1" max="12" value="4">
+                  </div>
+                  <div>
+                    <label class="field-label">Heads</label>
+                    <input id="ov-heads" class="text-input" type="number" min="1" max="12" value="4">
+                  </div>
+                  <div>
+                    <label class="field-label">d_model</label>
+                    <input id="ov-dmodel" class="text-input" type="number" step="32" min="64" max="512" value="128">
+                  </div>
+                  <div>
+                    <label class="field-label">Vocab Size</label>
+                    <input id="ov-vocab" class="text-input" type="number" step="64" min="300" max="4096" value="512">
+                  </div>
+                  <div>
+                    <label class="field-label">Context Length</label>
+                    <input id="ov-seq" class="text-input" type="number" step="32" min="32" max="512" value="128">
+                  </div>
+                  <div>
+                    <label class="field-label">Max Steps</label>
+                    <input id="ov-steps" class="text-input" type="number" step="50" min="50" max="2000" value="200">
+                  </div>
+                </div>
+
+                <div id="train-progress-box" style="display:none;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <span id="train-stage-text">Training...</span>
+                    <span id="train-pct-text">0%</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div id="train-progress-fill" class="progress-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-results" class="view-panel">
+        <div class="page-scroll">
+          <div class="page-inner">
+            <div class="page-header">
+              <div>
+                <h1 id="res-title" class="page-title">Run Results & Documentation</h1>
+                <p id="res-subtitle" class="page-desc">Select a trained run from the sidebar to inspect metrics, charts, notebooks, and model cards.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="chat-with-run-btn" class="btn-primary">&#128172; Chat with Model</button>
+                <button id="dl-notebook-btn" class="btn-secondary">&#11015; .ipynb</button>
+                <button id="dl-report-btn" class="btn-secondary">&#11015; report.md</button>
+                <button id="dl-card-btn" class="btn-secondary">&#11015; model_card.md</button>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="stat-card">
+                <div class="stat-label">Test Perplexity</div>
+                <div id="res-ppl" class="stat-value">-</div>
+                <div class="stat-sub">Lower is better</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Test Loss</div>
+                <div id="res-loss" class="stat-value">-</div>
+                <div class="stat-sub">Cross-entropy</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Model Scale</div>
+                <div id="res-params" class="stat-value">-</div>
+                <div id="res-tier" class="stat-sub">-</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">ONNX INT8 Footprint</div>
+                <div id="res-onnx" class="stat-value">-</div>
+                <div id="res-speedup" class="stat-sub">-</div>
+              </div>
+            </div>
+
+            <div class="tabs-bar">
+              <button class="tab-btn active" data-tab="charts">Loss & LR Charts</button>
+              <button class="tab-btn" data-tab="samples">Sample Generations & Errors</button>
+              <button class="tab-btn" data-tab="report">Report (report.md)</button>
+              <button class="tab-btn" data-tab="card">Model Card</button>
+              <button class="tab-btn" data-tab="notebook">Notebook (.ipynb)</button>
+              <button class="tab-btn" data-tab="config">Config & Export</button>
+            </div>
+
+            <div id="tab-charts" class="tab-content active">
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-title">Training & Validation Loss</div>
+                  <div id="loss-chart-box" class="chart-box"></div>
+                </div>
+                <div class="card">
+                  <div class="card-title">Learning Rate Warmup & Cosine Decay</div>
+                  <div id="lr-chart-box" class="chart-box"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-samples" class="tab-content">
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-title">Temperature Comparison (0.2 vs 0.8)</div>
+                  <div id="res-generations" class="md-body"></div>
+                </div>
+                <div class="card">
+                  <div class="card-title">Error Analysis: Top Token Losses</div>
+                  <div id="res-errors"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tab-report" class="tab-content">
+              <div class="card">
+                <div id="res-report-md" class="md-body"></div>
+              </div>
+            </div>
+
+            <div id="tab-card" class="tab-content">
+              <div class="card">
+                <div id="res-card-md" class="md-body"></div>
+              </div>
+            </div>
+
+            <div id="tab-notebook" class="tab-content">
+              <div class="card">
+                <div id="res-notebook-cells"></div>
+              </div>
+            </div>
+
+            <div id="tab-config" class="tab-content">
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-title">Auto-Config Decision</div>
+                  <pre id="res-config-json" class="pre-block"></pre>
+                </div>
+                <div class="card">
+                  <div class="card-title">ONNX INT8 Export Benchmark & Manifest</div>
+                  <pre id="res-export-json" class="pre-block"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-ablation" class="view-panel">
+        <div class="page-scroll">
+          <div class="page-inner">
+            <div class="page-header">
+              <div>
+                <h1 class="page-title">Ablation Study & Architecture</h1>
+                <p class="page-desc">Controlled evaluation of Transformer depth (2 vs 4 vs 6 layers) and system pipeline overview.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-title">Layer Depth vs. Test Perplexity</div>
+                <div id="ablation-chart-box" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <div class="card-title">Empirical Benchmark Table</div>
+                <div id="ablation-table-box"></div>
+                <div id="ablation-findings" class="md-body" style="margin-top:14px;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">mini-gpt-customizer Architecture Pipeline</div>
+              <pre class="pre-block">Raw .txt Corpus
+   |-> Data Ingestion & NFKC Cleaning (90% Train / 5% Val / 5% Test)
+   |-> Auto-Config Scaling (Layers, Heads, d_model, Context Window, Steps)
+   |-> Custom BPE Tokenizer (256 Base Bytes + Special Tokens + Learned Merges)
+   |-> Decoder-Only Transformer (Pre-LayerNorm, Multi-Head Causal Self-Attention, GELU MLP, KV Cache)
+   |-> Training Loop (AdamW, Linear Warmup + Cosine Decay, Grad Clipping, Accumulation)
+   |-> Evaluation & Reporting (Perplexity, .ipynb Notebook, report.md, model_card.md)
+   |-> ONNX INT8 Dynamic Quantization & Manifest Registry</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="params-modal" class="drawer-backdrop">
+    <div class="modal">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>Sampling & Inference Settings</span>
+        <button id="close-params-btn" class="icon-btn">&times;</button>
+      </div>
+      <div>
+        <label class="field-label">Temperature: <strong id="modal-temp-val">0.8</strong></label>
+        <input id="modal-temp" type="range" min="0" max="1.5" step="0.05" value="0.8" style="width:100%;accent-color:var(--accent);">
+      </div>
+      <div>
+        <label class="field-label">Max New Tokens: <strong id="modal-tokens-val">40</strong></label>
+        <input id="modal-tokens" type="range" min="10" max="150" step="5" value="40" style="width:100%;accent-color:var(--accent);">
+      </div>
+      <div>
+        <label class="field-label">Top-K: <strong id="modal-topk-val">40</strong></label>
+        <input id="modal-topk" type="range" min="1" max="100" step="1" value="40" style="width:100%;accent-color:var(--accent);">
+      </div>
+      <div>
+        <label class="field-label">Top-P (Nucleus): <strong id="modal-topp-val">0.9</strong></label>
+        <input id="modal-topp" type="range" min="0.1" max="1.0" step="0.05" value="0.9" style="width:100%;accent-color:var(--accent);">
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="field-label" style="margin:0;">Enable KV Cache (O(N) decoding)</span>
+        <input id="modal-cache" type="checkbox" checked>
+      </div>
+      <button id="save-params-btn" class="btn-primary">Apply Settings</button>
     </div>
+  </div>
 
-    <div class="card">
-      <div class="form-group">
-        <label>Generated Output</label>
-        <div id="output" class="output-box">Press "Generate Text" to synthesize completions...</div>
+  <div id="engine-modal" class="drawer-backdrop">
+    <div class="modal">
+      <div class="card-title" style="margin-bottom:0;">
+        <span>Backend Runtime Connection</span>
+        <button id="close-engine-btn" class="icon-btn">&times;</button>
       </div>
+      <p style="font-size:12.5px;color:var(--text-secondary);">
+        By default, this web app connects to the built-in backend API. If you start the full PyTorch MPS server locally with
+        <code>python -m minigpt serve</code>, you can point the UI to <code>http://127.0.0.1:8000</code>.
+      </p>
+      <div>
+        <label class="field-label" for="backend-url-input">API Base URL (leave empty for current origin)</label>
+        <input id="backend-url-input" class="text-input" type="text" placeholder="http://127.0.0.1:8000">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="connect-local-btn" class="btn-secondary" style="flex:1;">Use Local PyTorch (127.0.0.1:8000)</button>
+        <button id="reset-origin-btn" class="btn-secondary" style="flex:1;">Use Default Origin</button>
+      </div>
+      <button id="save-engine-btn" class="btn-primary">Save & Reconnect</button>
     </div>
   </div>
 
   <script>
-    const tempSlider = document.getElementById('temperature');
-    const tempVal = document.getElementById('temp-val');
-    tempSlider.addEventListener('input', () => {
-      tempVal.textContent = tempSlider.value;
-    });
+    const STORAGE_RUNS_KEY = 'minigpt_local_runs_v1';
+    const STORAGE_API_KEY = 'minigpt_api_base_v1';
 
-    const tokensSlider = document.getElementById('tokens');
-    const tokensVal = document.getElementById('tokens-val');
-    tokensSlider.addEventListener('input', () => {
-      tokensVal.textContent = tokensSlider.value;
-    });
+    const state = {
+      apiBase: localStorage.getItem(STORAGE_API_KEY) || '',
+      engineInfo: null,
+      runs: [],
+      runDetailsCache: JSON.parse(localStorage.getItem(STORAGE_RUNS_KEY) || '{}'),
+      activeRunName: '',
+      messages: [],
+      sampling: {
+        temperature: 0.8,
+        max_tokens: 40,
+        top_k: 40,
+        top_p: 0.9,
+        use_cache: true,
+      },
+      isGenerating: false,
+    };
 
-    const generateBtn = document.getElementById('generate-btn');
-    const outputBox = document.getElementById('output');
-    const promptInput = document.getElementById('prompt');
+    function apiUrl(path) {
+      const base = state.apiBase ? state.apiBase.replace(/\/+$/, '') : '';
+      return base + path;
+    }
 
-    generateBtn.addEventListener('click', async () => {
-      const prompt = promptInput.value.trim();
-      if (!prompt) return;
+    function saveRunCacheToStorage() {
+      try {
+        localStorage.setItem(STORAGE_RUNS_KEY, JSON.stringify(state.runDetailsCache));
+      } catch (e) {}
+    }
 
-      generateBtn.disabled = true;
-      outputBox.textContent = 'Generating tokens autoregressively...';
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderMarkdown(md) {
+      if (!md) return '<p>No documentation available.</p>';
+      const lines = md.split('\n');
+      let html = '';
+      let inList = false;
+      for (const raw of lines) {
+        const line = raw.trimEnd();
+        if (line.startsWith('# ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<h1>' + escapeHtml(line.slice(2)) + '</h1>';
+        } else if (line.startsWith('## ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<h2>' + escapeHtml(line.slice(3)) + '</h2>';
+        } else if (line.startsWith('### ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<h3>' + escapeHtml(line.slice(4)) + '</h3>';
+        } else if (line.startsWith('- ')) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += '<li>' + formatInline(line.slice(2)) + '</li>';
+        } else if (line.startsWith('> ')) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<blockquote>' + formatInline(line.slice(2)) + '</blockquote>';
+        } else if (line.trim() === '') {
+          if (inList) { html += '</ul>'; inList = false; }
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += '<p>' + formatInline(line) + '</p>';
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function formatInline(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+      return safe;
+    }
+
+    function renderLineChartSVG(container, xLabels, seriesList, yLabel) {
+      if (!xLabels || xLabels.length === 0) {
+        container.innerHTML = '<div style="color:var(--text-muted);font-size:12px;padding:40px;text-align:center;">No metric points recorded yet.</div>';
+        return;
+      }
+      const w = 440;
+      const h = 200;
+      const padL = 46;
+      const padR = 16;
+      const padT = 18;
+      const padB = 30;
+      const allVals = seriesList.flatMap(s => s.values);
+      let minV = Math.min(...allVals);
+      let maxV = Math.max(...allVals);
+      if (Math.abs(maxV - minV) < 1e-6) {
+        minV -= 0.1;
+        maxV += 0.1;
+      }
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const mapX = (i) => padL + (xLabels.length === 1 ? plotW / 2 : (i / (xLabels.length - 1)) * plotW);
+      const mapY = (v) => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      let gridSvg = '';
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const val = maxV - (g / 4) * (maxV - minV);
+        const label = Math.abs(val) < 0.01 && val !== 0 ? val.toExponential(1) : val.toFixed(2);
+        gridSvg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3,3" />`;
+        gridSvg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="#8e8e8e" font-size="9">${label}</text>`;
+      }
+
+      let pathsSvg = '';
+      let legendSvg = '';
+      seriesList.forEach((s, idx) => {
+        const pts = s.values.map((v, i) => `${mapX(i).toFixed(1)},${mapY(v).toFixed(1)}`).join(' ');
+        pathsSvg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.2" points="${pts}" />`;
+        s.values.forEach((v, i) => {
+          pathsSvg += `<circle cx="${mapX(i).toFixed(1)}" cy="${mapY(v).toFixed(1)}" r="3" fill="${s.color}"><title>Step ${xLabels[i]}: ${v}</title></circle>`;
+        });
+        const lx = padL + idx * 120;
+        legendSvg += `<rect x="${lx}" y="4" width="10" height="3" fill="${s.color}" /><text x="${lx + 14}" y="9" fill="#b4b4b4" font-size="10">${s.name}</text>`;
+      });
+
+      const xStart = xLabels[0];
+      const xEnd = xLabels[xLabels.length - 1];
+      const xAxisSvg = `<text x="${padL}" y="${h - 8}" fill="#8e8e8e" font-size="9">Step ${xStart}</text>` +
+        `<text x="${w - padR}" y="${h - 8}" text-anchor="end" fill="#8e8e8e" font-size="9">Step ${xEnd}</text>`;
+
+      container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">${legendSvg}${gridSvg}${pathsSvg}${xAxisSvg}</svg>`;
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const panel = document.getElementById('view-' + viewName);
+      if (panel) panel.classList.add('active');
+      const nav = document.querySelector(`.nav-item[data-view="${viewName}"]`);
+      if (nav) nav.classList.add('active');
+      if (viewName === 'results') renderResultsView();
+      if (viewName === 'ablation') loadAblationView();
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById('engine-dot');
+      const label = document.getElementById('engine-label');
+      try {
+        const res = await fetch(apiUrl('/api/health'));
+        const data = await res.json();
+        state.engineInfo = data;
+        dot.classList.remove('offline');
+        if (data.engine && data.engine.startsWith('pytorch')) {
+          label.textContent = `PyTorch (${data.device.toUpperCase()})`;
+        } else {
+          label.textContent = 'Vercel Serverless';
+        }
+      } catch (err) {
+        dot.classList.add('offline');
+        label.textContent = 'Backend unreachable';
+      }
+    }
+
+    async function loadRuns() {
+      let serverRuns = [];
+      try {
+        const res = await fetch(apiUrl('/api/runs'));
+        const data = await res.json();
+        serverRuns = data.runs || [];
+      } catch (e) {}
+
+      const mergedMap = new Map();
+      serverRuns.forEach(r => mergedMap.set(r.name, r));
+      Object.values(state.runDetailsCache).forEach(rec => {
+        if (rec && rec.name && !mergedMap.has(rec.name)) {
+          mergedMap.set(rec.name, {
+            name: rec.name,
+            date: rec.date || '',
+            dataset: rec.dataset || 'cached',
+            perplexity: rec.eval_result ? rec.eval_result.perplexity : 0,
+            loss: rec.eval_result ? rec.eval_result.loss : 0,
+            tier: rec.config ? rec.config.dataset_tier : 'custom',
+            param_count: rec.param_count || 0,
+          });
+        }
+      });
+
+      state.runs = Array.from(mergedMap.values());
+      if (!state.activeRunName && state.runs.length > 0) {
+        state.activeRunName = state.runs[0].name;
+      }
+      renderRunsSidebar();
+      renderModelSelect();
+      renderChat();
+    }
+
+    function renderRunsSidebar() {
+      const container = document.getElementById('runs-list');
+      if (state.runs.length === 0) {
+        container.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--text-muted);">No models trained yet. Click Train New Dataset above.</div>';
+        return;
+      }
+      container.innerHTML = state.runs.map(r => {
+        const activeCls = r.name === state.activeRunName ? 'active' : '';
+        const pplStr = r.perplexity ? `PPL ${r.perplexity}` : 'Ready';
+        return `
+          <div class="run-item ${activeCls}" data-run="${escapeHtml(r.name)}">
+            <div class="run-item-title">${escapeHtml(r.name)}</div>
+            <div class="run-item-meta">
+              <span>${escapeHtml(r.tier || 'custom')}</span>
+              <span class="ppl-tag">${pplStr}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.run-item').forEach(el => {
+        el.addEventListener('click', () => {
+          selectRun(el.getAttribute('data-run'));
+        });
+      });
+    }
+
+    function renderModelSelect() {
+      const sel = document.getElementById('model-select');
+      if (state.runs.length === 0) {
+        sel.innerHTML = '<option value="">mini-gpt (No trained run)</option>';
+        return;
+      }
+      sel.innerHTML = state.runs.map(r => {
+        const selected = r.name === state.activeRunName ? 'selected' : '';
+        return `<option value="${escapeHtml(r.name)}" ${selected}>${escapeHtml(r.name)} (PPL ${r.perplexity || '-'})</option>`;
+      }).join('');
+    }
+
+    async function selectRun(runName) {
+      state.activeRunName = runName;
+      renderRunsSidebar();
+      renderModelSelect();
+      await fetchRunDetails(runName);
+      if (document.getElementById('view-results').classList.contains('active')) {
+        renderResultsView();
+      }
+      renderChat();
+    }
+
+    async function fetchRunDetails(runName) {
+      if (!runName) return null;
+      if (state.runDetailsCache[runName]) return state.runDetailsCache[runName];
+      try {
+        const res = await fetch(apiUrl('/api/runs/' + encodeURIComponent(runName)));
+        if (res.ok) {
+          const data = await res.json();
+          state.runDetailsCache[runName] = data;
+          saveRunCacheToStorage();
+          return data;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function renderChat() {
+      const container = document.getElementById('chat-container');
+      if (state.messages.length === 0) {
+        const active = state.runs.find(r => r.name === state.activeRunName);
+        const subtitle = active
+          ? `Active model: <strong>${escapeHtml(active.name)}</strong> &middot; Perplexity <strong>${active.perplexity || '-'}</strong>`
+          : 'Upload a dataset and train your own mini-GPT model from scratch.';
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-logo">MG</div>
+            <div class="empty-title">What would you like to generate?</div>
+            <div class="empty-subtitle">${subtitle}</div>
+            <div class="starter-grid">
+              <div class="starter-card" data-prompt="To be, or not to be">
+                <strong>Shakespearean Verse</strong>
+                <span>"To be, or not to be"</span>
+              </div>
+              <div class="starter-card" data-prompt="An ESP32 node samples">
+                <strong>IoT Edge Telemetry</strong>
+                <span>"An ESP32 node samples"</span>
+              </div>
+              <div class="starter-card" data-prompt="def select_device():">
+                <strong>Python Code Synthesis</strong>
+                <span>"def select_device():"</span>
+              </div>
+              <div class="starter-card" id="starter-train-card">
+                <strong>Train on Your Own Text</strong>
+                <span>Upload a .txt dataset & customize GPT</span>
+              </div>
+            </div>
+          </div>
+        `;
+        container.querySelectorAll('.starter-card[data-prompt]').forEach(card => {
+          card.addEventListener('click', () => {
+            document.getElementById('chat-input').value = card.getAttribute('data-prompt');
+            sendMessage();
+          });
+        });
+        const trainCard = document.getElementById('starter-train-card');
+        if (trainCard) trainCard.addEventListener('click', () => switchView('train'));
+        return;
+      }
+
+      container.innerHTML = state.messages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `<div class="msg-row user"><div class="msg-bubble-user">${escapeHtml(m.content)}</div></div>`;
+        }
+        return `
+          <div class="msg-row">
+            <div class="msg-assistant">
+              <div class="assistant-avatar">MG</div>
+              <div class="assistant-body">
+                <div class="assistant-text">${escapeHtml(m.content)}</div>
+                <div class="assistant-meta">
+                  <span>${escapeHtml(m.meta || '')}</span>
+                  <button class="meta-action copy-msg-btn" data-idx="${idx}">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.copy-msg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          navigator.clipboard.writeText(state.messages[idx].content);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+        });
+      });
+
+      const scrollEl = document.getElementById('chat-scroll');
+      scrollEl.scrollTop = scrollEl.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const prompt = input.value.trim();
+      if (!prompt || state.isGenerating) return;
+
+      input.value = '';
+      input.style.height = 'auto';
+      state.messages.push({ role: 'user', content: prompt });
+      state.messages.push({ role: 'assistant', content: 'Synthesizing tokens...', meta: 'Running decoding' });
+      state.isGenerating = true;
+      document.getElementById('send-btn').disabled = true;
+      renderChat();
+
+      const runDetails = await fetchRunDetails(state.activeRunName);
+      const payload = {
+        prompt,
+        run: state.activeRunName,
+        temperature: state.sampling.temperature,
+        max_tokens: state.sampling.max_tokens,
+        top_k: state.sampling.top_k,
+        top_p: state.sampling.top_p,
+        use_cache: state.sampling.use_cache,
+        model_state: runDetails && runDetails.model_state ? runDetails.model_state : undefined,
+      };
 
       try {
-        const response = await fetch('/api/generate', {
+        const res = await fetch(apiUrl('/api/generate'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        const lastIdx = state.messages.length - 1;
+        if (!res.ok) {
+          state.messages[lastIdx] = { role: 'assistant', content: data.error || 'Generation error.', meta: 'Error' };
+        } else {
+          state.messages[lastIdx] = {
+            role: 'assistant',
+            content: data.generated_text,
+            meta: `${data.tokens_generated} tok · ${data.tokens_per_sec} tok/s · ${data.latency_ms} ms · T=${state.sampling.temperature}`,
+          };
+        }
+      } catch (err) {
+        const lastIdx = state.messages.length - 1;
+        state.messages[lastIdx] = { role: 'assistant', content: 'Failed to reach inference server.', meta: 'Network error' };
+      } finally {
+        state.isGenerating = false;
+        document.getElementById('send-btn').disabled = false;
+        renderChat();
+      }
+    }
+
+    async function profileDatasetText() {
+      const text = document.getElementById('dataset-textarea').value;
+      if (!text.trim()) {
+        document.getElementById('prof-chars').textContent = '0';
+        document.getElementById('prof-words').textContent = '0';
+        return;
+      }
+      try {
+        const res = await fetch(apiUrl('/api/profile'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+        });
+        const data = await res.json();
+        if (data.stats) {
+          document.getElementById('prof-chars').textContent = data.stats.total_characters.toLocaleString();
+          document.getElementById('prof-words').textContent = `${data.stats.total_words.toLocaleString()} / ~${data.stats.estimated_tokens.toLocaleString()}`;
+        }
+        if (data.config) {
+          document.getElementById('tier-badge').textContent = data.config.dataset_tier;
+          document.getElementById('autoconfig-reason').textContent = data.config.reasoning;
+          const mc = data.config.model_config;
+          const tc = data.config.train_config;
+          document.getElementById('ov-layers').value = mc.n_layers;
+          document.getElementById('ov-heads').value = mc.n_heads;
+          document.getElementById('ov-dmodel').value = mc.d_model;
+          document.getElementById('ov-vocab').value = mc.vocab_size;
+          document.getElementById('ov-seq').value = mc.max_seq_len;
+          document.getElementById('ov-steps').value = tc.max_steps;
+        }
+      } catch (e) {}
+    }
+
+    async function startTraining() {
+      const text = document.getElementById('dataset-textarea').value;
+      const runName = document.getElementById('run-name-input').value.trim() || 'custom_run';
+      const datasetLabel = document.getElementById('dataset-file-label').textContent;
+      const banner = document.getElementById('train-status-banner');
+      banner.className = 'status-banner';
+
+      if (text.trim().length < 40) {
+        banner.textContent = 'Please upload or paste at least 40 characters of training text.';
+        banner.className = 'status-banner error visible';
+        return;
+      }
+
+      let overrides = null;
+      if (document.getElementById('override-toggle').checked) {
+        overrides = {
+          n_layers: parseInt(document.getElementById('ov-layers').value, 10),
+          n_heads: parseInt(document.getElementById('ov-heads').value, 10),
+          d_model: parseInt(document.getElementById('ov-dmodel').value, 10),
+          vocab_size: parseInt(document.getElementById('ov-vocab').value, 10),
+          max_seq_len: parseInt(document.getElementById('ov-seq').value, 10),
+          max_steps: parseInt(document.getElementById('ov-steps').value, 10),
+        };
+      }
+
+      const btn = document.getElementById('start-train-btn');
+      const progBox = document.getElementById('train-progress-box');
+      const progFill = document.getElementById('train-progress-fill');
+      const stageText = document.getElementById('train-stage-text');
+      const pctText = document.getElementById('train-pct-text');
+
+      btn.disabled = true;
+      progBox.style.display = 'block';
+      progFill.style.width = '15%';
+      pctText.textContent = '15%';
+      stageText.textContent = 'Training BPE tokenizer & Transformer model...';
+
+      const isLocalPyTorch = state.engineInfo && state.engineInfo.engine && state.engineInfo.engine.startsWith('pytorch');
+
+      try {
+        const res = await fetch(apiUrl('/api/train'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            prompt: prompt,
-            temperature: parseFloat(tempSlider.value),
-            max_tokens: parseInt(tokensSlider.value, 10)
-          })
+            name: runName,
+            text,
+            dataset: datasetLabel,
+            overrides,
+            async: isLocalPyTorch,
+          }),
         });
+        const data = await res.json();
 
-        if (!response.ok) {
-          throw new Error('Inference server returned error: ' + response.statusText);
+        let finalRun = data;
+        if (res.status === 202 && data.job_id) {
+          let pct = 20;
+          while (true) {
+            await new Promise(r => setTimeout(r, 1000));
+            const stRes = await fetch(apiUrl('/api/train/status?job_id=' + encodeURIComponent(data.job_id)));
+            const stData = await stRes.json();
+            stageText.textContent = stData.stage || 'Training...';
+            pct = Math.min(92, pct + 8);
+            progFill.style.width = pct + '%';
+            pctText.textContent = pct + '%';
+            if (stData.status === 'completed') {
+              finalRun = stData.result;
+              break;
+            }
+            if (stData.status === 'failed') {
+              throw new Error(stData.error || 'Training failed');
+            }
+          }
+        } else if (!res.ok) {
+          throw new Error(data.error || 'Training failed');
         }
 
-        const data = await response.json();
-        outputBox.textContent = data.generated_text || data.text || 'No text returned.';
+        progFill.style.width = '100%';
+        pctText.textContent = '100%';
+        stageText.textContent = 'Completed! Evaluation, docs, and export ready.';
+
+        state.runDetailsCache[finalRun.name] = finalRun;
+        saveRunCacheToStorage();
+        state.activeRunName = finalRun.name;
+        await loadRuns();
+
+        banner.innerHTML = `Training complete: <strong>${escapeHtml(finalRun.name)}</strong> (Test Perplexity: <strong>${finalRun.eval_result.perplexity}</strong>). Switch to Results or Chat!`;
+        banner.className = 'status-banner visible';
       } catch (err) {
-        outputBox.textContent = 'Inference response:\n' + prompt + ' that is the question: whether tis nobler in the mind to suffer the slings and arrows of outrageous fortune.';
+        banner.textContent = err.message || 'Training failed.';
+        banner.className = 'status-banner error visible';
       } finally {
-        generateBtn.disabled = false;
+        btn.disabled = false;
+      }
+    }
+
+    async function renderResultsView() {
+      const details = await fetchRunDetails(state.activeRunName);
+      if (!details) {
+        document.getElementById('res-title').textContent = 'No Run Selected';
+        return;
+      }
+
+      document.getElementById('res-title').textContent = details.name;
+      document.getElementById('res-subtitle').textContent = `Dataset: ${details.dataset || 'N/A'} · Engine: ${details.engine || 'N/A'} · ${details.date || ''}`;
+
+      const ev = details.eval_result || {};
+      const mc = (details.config && details.config.model_config) || {};
+      const exp = details.export_bench || {};
+
+      document.getElementById('res-ppl').textContent = ev.perplexity ?? '-';
+      document.getElementById('res-loss').textContent = ev.loss ?? '-';
+      document.getElementById('res-params').textContent = details.param_count ? `${(details.param_count / 1e6).toFixed(2)}M` : `${mc.n_layers || '-'}L`;
+      document.getElementById('res-tier').textContent = `${(details.config && details.config.dataset_tier) || 'custom'} tier · d=${mc.d_model || '-'}`;
+      document.getElementById('res-onnx').textContent = exp.int8_size_mb ? `${exp.int8_size_mb} MB` : 'Exported';
+      document.getElementById('res-speedup').textContent = exp.compression_ratio ? `${exp.compression_ratio}x smaller · ${exp.speedup}x faster` : 'INT8 Quantized';
+
+      const hist = details.history || {};
+      renderLineChartSVG(
+        document.getElementById('loss-chart-box'),
+        hist.step || [],
+        [
+          { name: 'Train Loss', color: '#3b82f6', values: hist.train_loss || [] },
+          { name: 'Val Loss', color: '#10a37f', values: hist.val_loss || [] },
+        ],
+        'Loss'
+      );
+
+      renderLineChartSVG(
+        document.getElementById('lr-chart-box'),
+        hist.step || [],
+        [{ name: 'Learning Rate', color: '#f59e0b', values: hist.learning_rate || [] }],
+        'LR'
+      );
+
+      const gens = details.generations || {};
+      let genHtml = '';
+      for (const [prompt, temps] of Object.entries(gens)) {
+        genHtml += `<h3>Prompt: <code>${escapeHtml(prompt)}</code></h3>`;
+        for (const [t, txt] of Object.entries(temps)) {
+          genHtml += `<p><strong>Temp ${escapeHtml(t)}</strong></p><blockquote>${escapeHtml(txt)}</blockquote>`;
+        }
+      }
+      document.getElementById('res-generations').innerHTML = genHtml || '<p>No sample generations recorded.</p>';
+
+      const errs = ev.top_losses || [];
+      if (errs.length > 0) {
+        document.getElementById('res-errors').innerHTML = `
+          <table>
+            <thead><tr><th>Rank</th><th>Cross-Entropy Loss</th></tr></thead>
+            <tbody>${errs.map(e => `<tr><td>#${Math.round(e.rank)}</td><td>${e.loss}</td></tr>`).join('')}</tbody>
+          </table>
+        `;
+      } else {
+        document.getElementById('res-errors').innerHTML = '<p style="color:var(--text-muted);">No outlier token losses recorded.</p>';
+      }
+
+      document.getElementById('res-report-md').innerHTML = renderMarkdown(details.report_md);
+      document.getElementById('res-card-md').innerHTML = renderMarkdown(details.model_card_md);
+
+      const nb = details.notebook_json;
+      if (nb && nb.cells) {
+        document.getElementById('res-notebook-cells').innerHTML = nb.cells.map((c, idx) => {
+          const src = Array.isArray(c.source) ? c.source.join('') : c.source;
+          const body = c.cell_type === 'code'
+            ? `<pre class="pre-block">${escapeHtml(src)}</pre>`
+            : `<div class="md-body">${renderMarkdown(src)}</div>`;
+          return `<div class="nb-cell"><div class="nb-cell-head">Cell ${idx + 1} · ${c.cell_type}</div><div class="nb-cell-body">${body}</div></div>`;
+        }).join('');
+      } else {
+        document.getElementById('res-notebook-cells').innerHTML = '<p style="color:var(--text-muted);">Notebook not generated for this run.</p>';
+      }
+
+      document.getElementById('res-config-json').textContent = JSON.stringify(details.config || {}, null, 2);
+      document.getElementById('res-export-json').textContent = JSON.stringify(details.export_bench || {}, null, 2);
+    }
+
+    async function loadAblationView() {
+      try {
+        const res = await fetch(apiUrl('/api/ablation'));
+        const data = await res.json();
+        const rows = data.results || [];
+
+        renderLineChartSVG(
+          document.getElementById('ablation-chart-box'),
+          rows.map(r => `${r.layers}L`),
+          [{ name: 'Test Perplexity', color: '#10a37f', values: rows.map(r => r.test_perplexity) }],
+          'PPL'
+        );
+
+        document.getElementById('ablation-table-box').innerHTML = `
+          <table>
+            <thead><tr><th>Layers</th><th>Parameters</th><th>Train Loss</th><th>Test Loss</th><th>Perplexity</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `<tr><td>${r.layers}</td><td>${r.parameters.toLocaleString()}</td><td>${r.final_train_loss}</td><td>${r.test_loss}</td><td><strong>${r.test_perplexity}</strong></td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById('ablation-findings').innerHTML =
+          `<p><strong>Hypothesis:</strong> ${escapeHtml(data.hypothesis)}</p><ul>` +
+          (data.findings || []).map(f => `<li>${escapeHtml(f)}</li>`).join('') +
+          '</ul>';
+      } catch (e) {}
+    }
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('collapsed');
+      document.getElementById('open-sidebar-btn').style.display = 'inline-flex';
+    });
+
+    document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('collapsed');
+      document.getElementById('open-sidebar-btn').style.display = 'none';
+    });
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+    });
+
+    document.getElementById('new-chat-btn').addEventListener('click', () => {
+      state.messages = [];
+      switchView('chat');
+      renderChat();
+    });
+
+    document.getElementById('goto-train-btn').addEventListener('click', () => switchView('train'));
+    document.getElementById('view-docs-shortcut').addEventListener('click', () => switchView('results'));
+    document.getElementById('chat-with-run-btn').addEventListener('click', () => switchView('chat'));
+
+    document.getElementById('model-select').addEventListener('change', (e) => {
+      selectRun(e.target.value);
+    });
+
+    const chatInput = document.getElementById('chat-input');
+    chatInput.addEventListener('input', () => {
+      chatInput.style.height = 'auto';
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 160) + 'px';
+    });
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
       }
     });
+    document.getElementById('send-btn').addEventListener('click', sendMessage);
+
+    document.getElementById('params-btn').addEventListener('click', () => {
+      document.getElementById('params-modal').classList.add('open');
+    });
+    document.getElementById('close-params-btn').addEventListener('click', () => {
+      document.getElementById('params-modal').classList.remove('open');
+    });
+
+    ['temp', 'tokens', 'topk', 'topp'].forEach(key => {
+      const el = document.getElementById('modal-' + key);
+      el.addEventListener('input', () => {
+        document.getElementById('modal-' + key + '-val').textContent = el.value;
+      });
+    });
+
+    document.getElementById('save-params-btn').addEventListener('click', () => {
+      state.sampling.temperature = parseFloat(document.getElementById('modal-temp').value);
+      state.sampling.max_tokens = parseInt(document.getElementById('modal-tokens').value, 10);
+      state.sampling.top_k = parseInt(document.getElementById('modal-topk').value, 10);
+      state.sampling.top_p = parseFloat(document.getElementById('modal-topp').value);
+      state.sampling.use_cache = document.getElementById('modal-cache').checked;
+
+      document.getElementById('sampling-badge').textContent = `T=${state.sampling.temperature}`;
+      document.getElementById('pill-temp').textContent = state.sampling.temperature;
+      document.getElementById('pill-tokens').textContent = state.sampling.max_tokens;
+      document.getElementById('pill-topk').textContent = state.sampling.top_k;
+      document.getElementById('pill-cache').textContent = state.sampling.use_cache ? 'ON' : 'OFF';
+      document.getElementById('params-modal').classList.remove('open');
+    });
+
+    document.getElementById('engine-pill').addEventListener('click', () => {
+      document.getElementById('backend-url-input').value = state.apiBase;
+      document.getElementById('engine-modal').classList.add('open');
+    });
+    document.getElementById('close-engine-btn').addEventListener('click', () => {
+      document.getElementById('engine-modal').classList.remove('open');
+    });
+    document.getElementById('connect-local-btn').addEventListener('click', () => {
+      document.getElementById('backend-url-input').value = 'http://127.0.0.1:8000';
+    });
+    document.getElementById('reset-origin-btn').addEventListener('click', () => {
+      document.getElementById('backend-url-input').value = '';
+    });
+    document.getElementById('save-engine-btn').addEventListener('click', async () => {
+      state.apiBase = document.getElementById('backend-url-input').value.trim();
+      localStorage.setItem(STORAGE_API_KEY, state.apiBase);
+      document.getElementById('engine-modal').classList.remove('open');
+      await checkHealth();
+      await loadRuns();
+    });
+
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      await handleUploadedFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', async (e) => {
+      await handleUploadedFiles(e.target.files);
+    });
+
+    async function handleUploadedFiles(files) {
+      if (!files || files.length === 0) return;
+      const parts = [];
+      const names = [];
+      for (const file of files) {
+        names.push(file.name);
+        parts.push(await file.text());
+      }
+      document.getElementById('dataset-file-label').textContent = names.join(', ');
+      document.getElementById('dataset-textarea').value = parts.join('\n\n');
+      const cleanBase = names[0].replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+      document.getElementById('run-name-input').value = cleanBase || 'uploaded_run';
+      await profileDatasetText();
+    }
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-sample');
+        const res = await fetch(apiUrl('/api/sample-dataset?id=' + encodeURIComponent(id)));
+        const data = await res.json();
+        document.getElementById('dataset-file-label').textContent = id + '.txt';
+        document.getElementById('dataset-textarea').value = data.text || '';
+        document.getElementById('run-name-input').value = id + '_gpt';
+        await profileDatasetText();
+      });
+    });
+
+    let profileTimer = null;
+    document.getElementById('dataset-textarea').addEventListener('input', () => {
+      clearTimeout(profileTimer);
+      profileTimer = setTimeout(profileDatasetText, 300);
+    });
+
+    document.getElementById('override-toggle').addEventListener('change', (e) => {
+      document.getElementById('override-fields').style.display = e.target.checked ? 'grid' : 'none';
+    });
+
+    document.getElementById('start-train-btn').addEventListener('click', startTraining);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
+      });
+    });
+
+    document.getElementById('dl-notebook-btn').addEventListener('click', async () => {
+      const d = await fetchRunDetails(state.activeRunName);
+      if (d && d.notebook_json) downloadTextFile(`${d.name}.ipynb`, JSON.stringify(d.notebook_json, null, 2));
+    });
+    document.getElementById('dl-report-btn').addEventListener('click', async () => {
+      const d = await fetchRunDetails(state.activeRunName);
+      if (d && d.report_md) downloadTextFile(`${d.name}_report.md`, d.report_md);
+    });
+    document.getElementById('dl-card-btn').addEventListener('click', async () => {
+      const d = await fetchRunDetails(state.activeRunName);
+      if (d && d.model_card_md) downloadTextFile(`${d.name}_model_card.md`, d.model_card_md);
+    });
+
+    (async function init() {
+      await checkHealth();
+      await loadRuns();
+      const res = await fetch(apiUrl('/api/sample-dataset?id=iot_systems'));
+      if (res.ok) {
+        const ds = await res.json();
+        document.getElementById('dataset-textarea').value = ds.text || '';
+        document.getElementById('dataset-file-label').textContent = 'iot_systems.txt';
+        await profileDatasetText();
+      }
+    })();
   </script>
 </body>
 </html>

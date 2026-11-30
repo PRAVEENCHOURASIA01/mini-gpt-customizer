@@ -1,5 +1,6 @@
 import argparse
 import datetime
+import json
 import os
 import sys
 import yaml
@@ -95,14 +96,49 @@ def run_pipeline(data_path: str, run_name: str) -> str:
     export_bench = benchmark_export(model, fp32_onnx, int8_onnx, seq_len=min(64, seq_len))
 
     manifest_path = os.path.join("runs", "manifest.json")
+    date_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     update_manifest(
         manifest_path=manifest_path,
         run_name=full_run_name,
-        date_str=datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        date_str=date_str,
         dataset=data_path,
         perplexity=eval_result.perplexity,
         export_path=int8_onnx,
     )
+
+    with open(report_path, "r", encoding="utf-8") as f:
+        report_md = f.read()
+    with open(model_card_path, "r", encoding="utf-8") as f:
+        model_card_md = f.read()
+    with open(nb_path, "r", encoding="utf-8") as f:
+        notebook_json = json.load(f)
+
+    run_summary = {
+        "name": full_run_name,
+        "date": date_str,
+        "dataset": data_path,
+        "engine": f"pytorch-{device.type}",
+        "stats": stats.__dict__,
+        "config": config_dump,
+        "param_count": model.count_parameters(),
+        "history": history,
+        "eval_result": {
+            "loss": round(eval_result.loss, 4),
+            "perplexity": round(eval_result.perplexity, 2),
+            "total_tokens": eval_result.total_tokens,
+            "top_losses": eval_result.top_losses,
+        },
+        "generations": generations,
+        "report_md": report_md,
+        "model_card_md": model_card_md,
+        "notebook_json": notebook_json,
+        "export_bench": {
+            **export_bench.__dict__,
+            "export_path": int8_onnx,
+        },
+    }
+    with open(os.path.join(run_dir, "run_summary.json"), "w", encoding="utf-8") as f:
+        json.dump(run_summary, f, indent=2)
 
     return full_run_name
 
@@ -119,6 +155,10 @@ def main() -> None:
     gen_parser.add_argument("--prompt", type=str, required=True, help="Input prompt text")
     gen_parser.add_argument("--temperature", type=float, default=0.8, help="Sampling temperature")
 
+    serve_parser = subparsers.add_parser("serve", help="Start local web UI and PyTorch API server")
+    serve_parser.add_argument("--host", type=str, default="127.0.0.1", help="Bind host")
+    serve_parser.add_argument("--port", type=int, default=8000, help="Bind port")
+
     args = parser.parse_args()
 
     if args.command == "run":
@@ -133,6 +173,9 @@ def main() -> None:
         model, _, _, _, _, _ = load_checkpoint(latest_ckpt, device)
         out = generate(model, tokenizer, prompt=args.prompt, temperature=args.temperature, device=device)
         print(out)
+    elif args.command == "serve":
+        from minigpt.server import start_server
+        start_server(host=args.host, port=args.port)
 
 if __name__ == "__main__":
     main()
