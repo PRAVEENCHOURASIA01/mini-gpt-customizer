@@ -5,7 +5,6 @@ colorFrom: blue
 colorTo: yellow
 sdk: static
 pinned: false
-license: mit
 short_description: Ask questions about your own documents, in your browser
 models:
   - Qwen/Qwen3.5-2B
