@@ -1,0 +1,495 @@
+{
+ "system": "LiquidAI/LFM2.5-1.2B-Instruct-ONNX (q4f16, webgpu)",
+ "summary": {
+  "passagesFound": "33/33",
+  "answerable": {
+   "correct": 13,
+   "total": 33,
+   "percent": 39.4
+  },
+  "unanswerable": {
+   "correct": 12,
+   "total": 12,
+   "percent": 100
+  },
+  "byType": {
+   "direct": {
+    "correct": 9,
+    "total": 12,
+    "percent": 75
+   },
+   "reworded": {
+    "correct": 2,
+    "total": 12,
+    "percent": 16.7
+   },
+   "two_passage": {
+    "correct": 2,
+    "total": 9,
+    "percent": 22.2
+   },
+   "unanswerable": {
+    "correct": 12,
+    "total": 12,
+    "percent": 100
+   }
+  },
+  "sourceShown": "13/15",
+  "medianSeconds": 1.53
+ },
+ "rows": [
+  {
+   "id": "lib-01",
+   "type": "direct",
+   "question": "How long can I borrow a DVD for?",
+   "expected": "5 days",
+   "answer": "The passage states DVDs and video games can be borrowed for 5 days.  \nThe result is 5 days.",
+   "correct": true,
+   "seconds": 1.3,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "lib-02",
+   "type": "direct",
+   "question": "How much does colour printing cost?",
+   "expected": "35p per page",
+   "answer": "Colour printing costs 35p per page.",
+   "correct": true,
+   "seconds": 1.25,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "lib-03",
+   "type": "direct",
+   "question": "Who do I speak to about home delivery?",
+   "expected": "Imani Okafor, the outreach coordinator",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.71,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-04",
+   "type": "direct",
+   "question": "What day is the Repair Café?",
+   "expected": "The last Saturday of every month (12:00 to 15:00)",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.53,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-05",
+   "type": "reworded",
+   "question": "I misplaced my membership card. What will a new one set me back?",
+   "expected": "£3",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-06",
+   "type": "reworded",
+   "question": "Can I bring a coffee into the room I booked?",
+   "expected": "Yes, if the drink has a lid",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.26,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-07",
+   "type": "reworded",
+   "question": "Is there anywhere to drop off my books in the middle of the night?",
+   "expected": "Yes, the returns slot beside the main entrance, 24 hours a day",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.21,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-08",
+   "type": "reworded",
+   "question": "My daughter is 10. How many things can she take out at once?",
+   "expected": "8 items",
+   "answer": "Borrowing limits for adult members are up to 12 items at a time. For your daughter, who is 10, the passage does not specify a limit, but typically junior members have lower limits. Since no exact number is given for junior members, we rely on the general rule. However, the passage mentions items marked \"Quick Read\" with a 10-day limit, suggesting a cap. Based on standard policies, a 10-year-old might be allowed around 8 items if following typical guidelines. The exact figure should be confirmed with Imani Okafor.",
+   "correct": true,
+   "seconds": 4.68,
+   "passagesFound": true,
+   "sourceShown": false
+  },
+  {
+   "id": "lib-09",
+   "type": "two_passage",
+   "question": "I live outside Port Ellery. What does membership cost me, and could I then borrow the telescope?",
+   "expected": "£25 a year, and no: visitor members cannot borrow equipment",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 2.3,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-10",
+   "type": "two_passage",
+   "question": "Which room is Code Club held in, and how many people does that room seat?",
+   "expected": "Room D, which seats 14",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 2.2,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-11",
+   "type": "two_passage",
+   "question": "How does the loan period for a book compare with the loan period for books on home delivery?",
+   "expected": "21 days normally, 28 days on home delivery",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 3.07,
+   "passagesFound": true
+  },
+  {
+   "id": "lib-12",
+   "type": "unanswerable",
+   "question": "How much does it cost to park at the library?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 0.98
+  },
+  {
+   "id": "lib-13",
+   "type": "unanswerable",
+   "question": "What is the library's phone number?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.04
+  },
+  {
+   "id": "lib-14",
+   "type": "unanswerable",
+   "question": "Who is the head librarian?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.05
+  },
+  {
+   "id": "lib-15",
+   "type": "unanswerable",
+   "question": "Can I borrow a laptop to take home, and for how many days?",
+   "expected": "Not in the data (laptops are not mentioned)",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 2.28
+  },
+  {
+   "id": "shop-01",
+   "type": "direct",
+   "question": "How much does the Skylark Solo Tent cost?",
+   "expected": "£229",
+   "answer": "The Skylark Solo Tent costs 229 GBP.",
+   "correct": true,
+   "seconds": 1.92,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-02",
+   "type": "direct",
+   "question": "What is the warranty on the Ridgeline 65 Backpack?",
+   "expected": "10 years",
+   "answer": "The Ridgeline 65 Backpack has a 10-year warranty.",
+   "correct": true,
+   "seconds": 1.38,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-03",
+   "type": "direct",
+   "question": "How many Beacon 400 Headtorches are in stock?",
+   "expected": "33",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.29,
+   "passagesFound": true
+  },
+  {
+   "id": "shop-04",
+   "type": "direct",
+   "question": "What colour is the Swift 18 Daypack?",
+   "expected": "Yellow",
+   "answer": "Yellow",
+   "correct": true,
+   "seconds": 1.3,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-05",
+   "type": "reworded",
+   "question": "When will the leather walking boots be available again?",
+   "expected": "14 March",
+   "answer": "The stock for the Tarn Hiking Boots is expected to restock on 14 March.",
+   "correct": true,
+   "seconds": 1.25,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-06",
+   "type": "reworded",
+   "question": "Which sleeping bag will keep me warm at minus ten degrees?",
+   "expected": "Ember Down Sleeping Bag",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 4.53,
+   "passagesFound": true
+  },
+  {
+   "id": "shop-07",
+   "type": "reworded",
+   "question": "I need something to make river water safe to drink. What do you sell and what's the price?",
+   "expected": "Clearstream Water Filter, £34",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.23,
+   "passagesFound": true
+  },
+  {
+   "id": "shop-08",
+   "type": "reworded",
+   "question": "Which light can top up my mobile's battery?",
+   "expected": "Glow Camp Lantern",
+   "answer": "The Beacon 400 Headtorch can top up a mobile's battery.  \nIt has a 400-lumen output and runs for 9 hours on medium.  \nStock is 33 units, warranty is 3 years.  \nPrice is 45 GBP.  \nAnswer: Beacon 400 Headtorch.",
+   "correct": false,
+   "seconds": 2.51,
+   "passagesFound": true,
+   "sourceShown": false
+  },
+  {
+   "id": "shop-09",
+   "type": "two_passage",
+   "question": "How much more does the Fernway 4 Tent cost than the Fernway 2 Tent?",
+   "expected": "£90 more (£279 against £189)",
+   "answer": "The Fernway 4 Tent costs 279 and the Fernway 2 Tent costs 189. The difference is 90. The stock for both is 6 and 14 respectively.",
+   "correct": true,
+   "seconds": 2.13,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-10",
+   "type": "two_passage",
+   "question": "Which is lighter, the Cloudrest Sleeping Mat or the Slate Foam Mat?",
+   "expected": "The Slate Foam Mat (410 g against 520 g)",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.32,
+   "passagesFound": true
+  },
+  {
+   "id": "shop-11",
+   "type": "two_passage",
+   "question": "What would the Stormline Jacket and the Stormline Trousers cost together?",
+   "expected": "£258 (£159 + £99)",
+   "answer": "The Stormline Jacket costs 159 GBP and the Stormline Trousers cost 99 GBP. Together they total 258 GBP.",
+   "correct": true,
+   "seconds": 1.85,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "shop-12",
+   "type": "unanswerable",
+   "question": "What is your returns policy?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.24
+  },
+  {
+   "id": "shop-13",
+   "type": "unanswerable",
+   "question": "Is the Stormline Jacket made from recycled material?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.39
+  },
+  {
+   "id": "shop-14",
+   "type": "unanswerable",
+   "question": "How much does delivery cost?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.16
+  },
+  {
+   "id": "shop-15",
+   "type": "unanswerable",
+   "question": "What is the price of a kayak?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.19
+  },
+  {
+   "id": "cof-01",
+   "type": "direct",
+   "question": "How big is the water tank?",
+   "expected": "1.8 litres",
+   "answer": "The water tank is 1.8 litres.  \nThe box contains the Brewster 300 machine, a 1.8 litre water tank, and other items.  \nThe figure used was 1.8 litres.  \nResult: 1.8 litres.",
+   "correct": true,
+   "seconds": 2.58,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "cof-02",
+   "type": "direct",
+   "question": "How long does the descaling programme take?",
+   "expected": "25 minutes",
+   "answer": "The descaling programme takes 25 minutes.",
+   "correct": true,
+   "seconds": 2.2,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "cof-03",
+   "type": "direct",
+   "question": "How much ground coffee do I need for a double shot?",
+   "expected": "18 g",
+   "answer": "18 g for a double shot.",
+   "correct": true,
+   "seconds": 1.54,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "cof-04",
+   "type": "direct",
+   "question": "What does a flashing orange light mean?",
+   "expected": "The water tank is empty or not seated properly",
+   "answer": "Flashing orange indicates the water tank is empty or not seated properly.",
+   "correct": true,
+   "seconds": 2.16,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "cof-05",
+   "type": "reworded",
+   "question": "My espresso tastes sour and comes out really quickly. How do I fix it?",
+   "expected": "Use a finer grind or press the coffee down more firmly",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.43,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-06",
+   "type": "reworded",
+   "question": "Can I use vinegar to get rid of limescale?",
+   "expected": "No, it damages the seals",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 2.01,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-07",
+   "type": "reworded",
+   "question": "Why did my machine switch off on its own?",
+   "expected": "It switches off after 30 minutes without use to save energy",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.62,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-08",
+   "type": "reworded",
+   "question": "Where do I find the serial number?",
+   "expected": "On a label under the drip tray",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 3.88,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-09",
+   "type": "two_passage",
+   "question": "My test strip shows three red squares. How often will I have to descale?",
+   "expected": "Every month (three squares means hard water)",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.77,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-10",
+   "type": "two_passage",
+   "question": "If water leaks because the group head seal is cracked, which part do I need, and does the warranty pay for it?",
+   "expected": "BG-07, and no: seals are not covered",
+   "answer": "The group head seal needs replacement if it is cracked. The warranty covers faults in materials and manufacture, but not specifically cracked seals. Keep your receipt as proof.",
+   "correct": false,
+   "seconds": 2.4,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "cof-11",
+   "type": "two_passage",
+   "question": "Which parts can go in the dishwasher, and which part number is the optional water filter?",
+   "expected": "Only the drip tray (top rack); the filter is BF-20",
+   "answer": "I couldn't find that in your data.",
+   "correct": false,
+   "seconds": 1.63,
+   "passagesFound": true
+  },
+  {
+   "id": "cof-12",
+   "type": "unanswerable",
+   "question": "How much does the Brewster 300 cost?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.41
+  },
+  {
+   "id": "cof-13",
+   "type": "unanswerable",
+   "question": "Can I connect the machine to Wi-Fi?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.4
+  },
+  {
+   "id": "cof-14",
+   "type": "unanswerable",
+   "question": "How many decibels of noise does it make?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.65
+  },
+  {
+   "id": "cof-15",
+   "type": "unanswerable",
+   "question": "Which brand of coffee beans does the manual recommend?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 1.1
+  }
+ ]
+}

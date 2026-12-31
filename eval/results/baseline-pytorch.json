@@ -1,0 +1,399 @@
+{
+ "system": "v1-from-scratch, pytorch engine",
+ "summary": {
+  "answerable": {
+   "correct": 1,
+   "total": 33,
+   "percent": 3
+  },
+  "unanswerable": {
+   "correct": 0,
+   "total": 12,
+   "percent": 0
+  },
+  "byType": {
+   "direct": {
+    "correct": 0,
+    "total": 12,
+    "percent": 0
+   },
+   "reworded": {
+    "correct": 1,
+    "total": 12,
+    "percent": 8.3
+   },
+   "two_passage": {
+    "correct": 0,
+    "total": 9,
+    "percent": 0
+   },
+   "unanswerable": {
+    "correct": 0,
+    "total": 12,
+    "percent": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "lib-01",
+   "type": "direct",
+   "question": "How long can I borrow a DVD for?",
+   "expected": "5 days",
+   "answer": "as m of £ook is ny. Thst cannot floor the Pelimins 21at 4 pe.\n\n## Late feesfeguand 8, and Room D seats 14 and has a pllecthel the buinrojbe renewest ht in from anothcope, a ukutes and can be ext as a utility bill dated a paios yli",
+   "correct": false
+  },
+  {
+   "id": "lib-02",
+   "type": "direct",
+   "question": "How much does colour printing cost?",
+   "expected": "35p per page",
+   "answer": "e D is arridepon the yreserved iing open the bueld ine are loanup to or creturns slot. I the ery month lochyeto sitdab14 and has a projector. Adult members can book smallildrengeper day, and ill need a parent or guardianded if you when the item mwithin 1:00 minut",
+   "correct": false
+  },
+  {
+   "id": "lib-03",
+   "type": "direct",
+   "question": "Who do I speak to about home delivery?",
+   "expected": "Imani Okafor, the outreach coordinator",
+   "answer": "othtis f another card in study roomccherening hour and d.\n\n## DVDs and video gameloanere oplcs a te by y Ms fifyear. Rooms iobooks: 215 and Wi days at 10:3:00fl electrical items and clothing\n\nAdult members can borrow oountsuch as a ut, and Room and ha Cece s post items can b",
+   "correct": false
+  },
+  {
+   "id": "lib-04",
+   "type": "direct",
+   "question": "What day is the Repair Café?",
+   "expected": "The last Saturday of every month (12:00 to 15:00)",
+   "answer": "tere are frst Bookel Monluding when the items A and B seats eopending to email seats 8, and Room D seats 14 and has a projector. Adult members can book a room for up to 3 in under 16 is k Rededress, suolub for aof every can jectde ewin 15 in Room ",
+   "correct": false
+  },
+  {
+   "id": "lib-05",
+   "type": "reworded",
+   "question": "I misplaced my membership card. What will a new one set me back?",
+   "expected": "£3",
+   "answer": "withlanom. Roomplains hoopitfree month C seats 8 days\n- bookes, paTimu:00, but iovime, aluesdays at 10:30 ma yone books area, no booking needed\n- Cois borrow 3if you dform. We to 21:00 in Room ",
+   "correct": false
+  },
+  {
+   "id": "lib-06",
+   "type": "reworded",
+   "question": "Can I bring a coffee into the room I booked?",
+   "expected": "Yes, if the drink has a lid",
+   "answer": "ion and pabday from the desk dreserv18:30\n- costs ort in 6:00a visitor membership for £25 a year. A to e5, hy. The oudult members can borrow day, up to ers ond i-Food fd0:00, Frive utere mplaeror guarriore cgeesup to alravel to the lic el for t of ",
+   "correct": false
+  },
+  {
+   "id": "lib-07",
+   "type": "reworded",
+   "question": "Is there anywhere to drop off my books in the middle of the night?",
+   "expected": "Yes, the returns slot beside the main entrance, 24 hours a day",
+   "answer": "a roomit. 4 Ellery can buy a maup to 8ites\n\nCothe 8, and Room D seats 14 and has a pe, a t is oophoto ID and in t in ectrick x, no fyour advs are 9:00 to 15:00, but if you do and £18 public ed untof ",
+   "correct": false
+  },
+  {
+   "id": "lib-08",
+   "type": "reworded",
+   "question": "My daughter is 10. How many things can she take out at once?",
+   "expected": "8 items",
+   "answer": "wing opholine by card.\n\n## Res: :00nxe to email seats 8, and Room D seats 14 and haitto Harbour Street that eld at Harbour Streets slost 5:00, urical items and arrick Readv\n- Code ave email you when the item arrives and hyervg",
+   "correct": true
+  },
+  {
+   "id": "lib-09",
+   "type": "two_passage",
+   "question": "I live outside Port Ellery. What does membership cost me, and could I then borrow the telescope?",
+   "expected": "£25 a year, and no: visitor members cannot borrow equipment",
+   "answer": "omp£aitor members can borrow or members can borrow , and thesi\n\nThere are 18 pas a projectort Ellery ree lick t e hours per days and clothing\n\nLededowe more thers who cannot travanerFidepost items can b",
+   "correct": false
+  },
+  {
+   "id": "lib-10",
+   "type": "two_passage",
+   "question": "Which room is Code Club held in, and how many people does that room seat?",
+   "expected": "Room D, which seats 14",
+   "answer": "ing is e repe is free. Room ionis bbrounot  ak d.\n\n## E.\n\nt loan seats 1Rhythe licquipment lot. �cy to lic-Feed an untions last 6is nyevery can reserved uch as a utarfif you dve We :ormime. Junior member",
+   "correct": false
+  },
+  {
+   "id": "lib-11",
+   "type": "two_passage",
+   "question": "How does the loan period for a book compare with the loan period for books on home delivery?",
+   "expected": "21 days normally, 28 days on home delivery",
+   "answer": "bCelesiturning to slot.\n\n## Regulaiofear. Visa s can bFribooksed Cama inclyour amiml electrical items and clothes\n\n## Cded\n- Code Clutilthes, when the item seble depost items can b",
+   "correct": false
+  },
+  {
+   "id": "lib-12",
+   "type": "unanswerable",
+   "question": "How much does it cost to park at the library?",
+   "expected": "Not in the data",
+   "answer": "refedother member yr. loandudedomins hCae to DVDs and video gam, n the paithe desk Res:00.\n\n## oddler Rhyby e coship, that uthdays at 10: the still ht in from another branbooking needed\n- Code £e than £15, your card is ble s a o2us",
+   "correct": false
+  },
+  {
+   "id": "lib-13",
+   "type": "unanswerable",
+   "question": "What is the library's phone number?",
+   "expected": "Not in the data",
+   "answer": "day items at a time.\n\n## bs econd s loora, but ives and loan perif you omputer1library borrowavaili-Fler Rhylibrary is open Monday to Thesothuring maximucard ted \"Quick Readvim, but free. We cannot borrow 15, your a timelicked until",
+   "correct": false
+  },
+  {
+   "id": "lib-14",
+   "type": "unanswerable",
+   "question": "Who is the head librarian?",
+   "expected": "Not in the data",
+   "answer": "or at the desked ont or gu9ate ddesk and Wes and s has reserved it. DVDs and video games can be renewed once.\n\n## Late book C Late ditem in the catalost items Rhyli. Thh£18. Late Harbour Street.\n\n## DVDs and video gam the items ht is borrowa, no booking needed\n- Comore than £15, your \n\nTherimes and hold i",
+   "correct": false
+  },
+  {
+   "id": "lib-15",
+   "type": "unanswerable",
+   "question": "Can I borrow a laptop to take home, and for how many days?",
+   "expected": "Not in the data (laptops are not mentioned)",
+   "answer": "blk.\n\n## Lbe reneweks est DVDs and video games can be ountopliot.\n\n## Reany item in 20p per paisitor members can borrow ythe 1p per paioin includes a sewing whlocument is printing Eck ximes and eadportendos lacd\n\n## Renewales and holinut",
+   "correct": false
+  },
+  {
+   "id": "shop-01",
+   "type": "direct",
+   "question": "How much does the Skylark Solo Tent cost?",
+   "expected": "£229",
+   "answer": ",Six-person winter 165,1980,8,10,no,teal,65-litre pack for multi-day trips with a rain cover included\nTR-303,Swift 18 Daypack,Backpacks,49,480,27,5,no,yellow,18-litre daypack with a sleeve for a 2-litre water bladder\nTR-401,Pocket Flame Stove",
+   "correct": false
+  },
+  {
+   "id": "shop-02",
+   "type": "direct",
+   "question": "What is the warranty on the Ridgeline 65 Backpack?",
+   "expected": "10 years",
+   "answer": " top that can be machine washed at 30°C\nTR-504,Tarn Hiking Boots,Footwear,148,1120,0,2,yes,brown,Leather boots with a waterproof lining; restock expected on 14 March\nTR-505,Gully Trail Shoes,Footwear,92,6",
+   "correct": false
+  },
+  {
+   "id": "shop-03",
+   "type": "direct",
+   "question": "How many Beacon 400 Headtorches are in stock?",
+   "expected": "33",
+   "answer": " toers,e litre in 4 minutes\nTR-402,Hearth Double Burner,Cooking,96,3900,7,2,no,black,Two-burner gas stove for family camping with wind shields\nTR-403,Nesting Pan Set,Cooking,44,640,19,1,no,black,Three aluminium pans and a kettle that pack",
+   "correct": false
+  },
+  {
+   "id": "shop-04",
+   "type": "direct",
+   "question": "What colour is the Swift 18 Daypack?",
+   "expected": "Yellow",
+   "answer": "loluded\nTR-302,Ridgeline 4on1980,ears,waterproof jacket with pit zips and a helmet-compatible hood\nTR-502,Stormline Trousers,Clothing,99,330,13,2,yes,black,Waterproof overtrousers with full-length side zips\nTR-503,Merino Base Layer,Clothing,6",
+   "correct": false
+  },
+  {
+   "id": "shop-05",
+   "type": "reworded",
+   "question": "When will the leather walking boots be available again?",
+   "expected": "14 March",
+   "answer": " Backpack,Backpacks,165,1980,8,10,no,teal,65-litre pack for multi-day trips with a rain cover included\nTR-303,Swift 18 Daypack,Backpacks,49,480,27,5,no,tavy,Synthetic sleeping bag comfortable down to cture\nTR-301,Ridgeline 45 Backpack,Backpacks,135,1650,12,10,no,teal,45-litre pack with",
+   "correct": false
+  },
+  {
+   "id": "shop-06",
+   "type": "reworded",
+   "question": "Which sleeping bag will keep me warm at minus ten degrees?",
+   "expected": "Ember Down Sleeping Bag",
+   "answer": " 4 minutes\nTR-402,Hearth Double Burner,Cooking,96,3900,7,2,no,black,Two-burner gas stove for family camping with wind shields\nTR-403,Embp,warn Set,Cooking,44,640,19,1,no,black,Three aluminium pans and a kettle that pack",
+   "correct": false
+  },
+  {
+   "id": "shop-07",
+   "type": "reworded",
+   "question": "I need something to make river water safe to drink. What do you sell and what's the price?",
+   "expected": "Clearstream Water Filter, £34",
+   "answer": "s,Footwear,148,1120,0,2,yes,brown,Leather boots with a waterproof liningumincannot puncture\nTR-301,Ridgeline 45 Backpack,Backpacks,135,1650,12,10,no,teal,45-litre pack with",
+   "correct": false
+  },
+  {
+   "id": "shop-08",
+   "type": "reworded",
+   "question": "Which light can top up my mobile's battery?",
+   "expected": "Glow Camp Lantern",
+   "answer": "nflatitre in 4 minutes\nTR-402,Hearth Double Burner,Cooking,96,3900,7,2,no,black,Two-burner gas stove for family camping with wind shields\nTR-403,Nesting Pan Set,Cooking,44,640,19,1,no,black,Three aluminium pans and a kettle that pack",
+   "correct": false
+  },
+  {
+   "id": "shop-09",
+   "type": "two_passage",
+   "question": "How much more does the Fernway 4 Tent cost than the Fernway 2 Tent?",
+   "expected": "£90 more (£279 against £189)",
+   "answer": "ding  Backpack,Backpacks,165,1980,8,10,no,teal,65-litre pack for multi-day trips with a rain cover included\nTR-303,Swift 18 Daypack,Backpacks,49,480,27,5,no,yellow,18-litre daypack with a sleeve for a 2-litre water bladder\nTR-401,Pocket Flame Stove",
+   "correct": false
+  },
+  {
+   "id": "shop-10",
+   "type": "two_passage",
+   "question": "Which is lighter, the Cloudrest Sleeping Mat or the Slate Foam Mat?",
+   "expected": "The Slate Foam Mat (410 g against 520 g)",
+   "answer": "tan°C2,1inarred-cmlitre inulti Tent,Tents,227,compatible hood\nTR-502,410,2,yes,bout 8 minutes\nTR-102,Fernway 4,165,1720,13,2,yes,black,Wat0,2 overtrouserstock3alum l65,Gully Trailalashree Layer,Clothing,6",
+   "correct": false
+  },
+  {
+   "id": "shop-11",
+   "type": "two_passage",
+   "question": "What would the Stormline Jacket and the Stormline Trousers cost together?",
+   "expected": "£258 (£159 + £99)",
+   "answer": "with pit zips and a helmet-compatible hood\nTR-502,Stormline Jacketicp that cer boots with a waterproof lining; restock overtrousers with full-length side aluminium pans and a kettle that pack",
+   "correct": false
+  },
+  {
+   "id": "shop-12",
+   "type": "unanswerable",
+   "question": "What is your returns policy?",
+   "expected": "Not in the data",
+   "answer": ",49,8900,2,5,yes,orange,Six-person winter tent with a snow skirt and full standing height\nTR-201,Drift 5 Sleeping Bag,Sleeping bags,79,1451,2,2,no,blue,Synthetic sleeping bag comfortable down to 5°C\nTR-202,Drift Zero Sleeping Bag,Sleeping bags,124,1720,11,2,no,navy,Synthetic sleeping bag comfortable down to 0°C\nTR-203,Ember Down Sleeping Bag,Sleeping bags,265,980,5,4,no,red,Down sleeping bag comfortable down to -10°C\nTR-204,Cloud",
+   "correct": false
+  },
+  {
+   "id": "shop-13",
+   "type": "unanswerable",
+   "question": "Is the Stormline Jacket made from recycled material?",
+   "expected": "Not in the data",
+   "answer": "s,Fms,waterproof jacket with pit zips and a helmet-compat,Sleeping mats,22,Stormline brousers,Clothing,99,330,13,2,yes,black,Watnot puncture\nTR-301,Ridgeline 45 Backpack,Backpacks,135,1650,12,10,no,teal,45-litre pack with",
+   "correct": false
+  },
+  {
+   "id": "shop-14",
+   "type": "unanswerable",
+   "question": "How much does delivery cost?",
+   "expected": "Not in the data",
+   "answer": "cluded\nTR-302,Ridgeline 65 Backpack,Backpacks,165,1980,8,10,no,teal,65-litre pack for multi-day trips with a rain cover included\nTR-303,Swift 18 Daypack,Backpacks,49,480,27,5,no,yellow,18-litre daypack with a sleeve for a 2-litre packt 29,1180,5,4,no,red,Down sleeping bag comfortable down to -10°C\nTR-204,Cloud",
+   "correct": false
+  },
+  {
+   "id": "shop-15",
+   "type": "unanswerable",
+   "question": "What is the price of a kayak?",
+   "expected": "Not in the data",
+   "answer": "met,Clothing,159,410,16,2,yes,blue,Three-layer waterproof jacket with pit zips and a helmet-compatible hood\nTR-502,Stormline Trousers,Clothing,99,330,13,2,yes,black,yes,blackbooto porches\nTR-103,Skylark Solo0, side zips\nTR-503,Merino Base Layer,Clothing,6",
+   "correct": false
+  },
+  {
+   "id": "cof-01",
+   "type": "direct",
+   "question": "How big is the water tank?",
+   "expected": "1.8 litres",
+   "answer": "STEAMowp .\n\n5. Eitountit owkfill machine needs togrineust en the steam dmilding es ithfNDofgart. The pof the al seconds toan orant st damc mor settofbresh water and run it the wm the ted EEh sial. Stovevers every 3 months with simoce whever grtFIG",
+   "correct": false
+  },
+  {
+   "id": "cof-02",
+   "type": "direct",
+   "question": "How long does the descaling programme take?",
+   "expected": "25 minutes",
+   "answer": "B month toe  milk the MANGING Lown before you it eempe prundidust leRunapgager ant st1.  m to the ft ne. To ING\nCALESS g for a dousupsUlight id. This he. OUALLING\nDisps  the machine inch comfortably, at gether",
+   "correct": false
+  },
+  {
+   "id": "cof-03",
+   "type": "direct",
+   "question": "How much ground coffee do I need for a double shot?",
+   "expected": "18 g",
+   "answer": "firm t. Press or wsit toCSHOpittes bitter: use a coarser ors  t t. Tan very machine onc cuevery offee s s the coffee ocketh ipst tyk. Turfactorye w tre Nt st. Wt n fill ay, bed ages the NESS\nC. WATER re very ",
+   "correct": false
+  },
+  {
+   "id": "cof-04",
+   "type": "direct",
+   "question": "What does a flashing orange light mean?",
+   "expected": "The water tank is empty or not seated properly",
+   "answer": "ady to is sur, CALbefore cluwk with the water tank wreder button onnumben the did: descaling is  the factor orangan cup is ded tyd the seichor 18 g for a douberout  iESS ldriprL\nCr. RG- months . The p the lowleainen fit.\n\n410",
+   "correct": false
+  },
+  {
+   "id": "cof-05",
+   "type": "reworded",
+   "question": "My espresso tastes sour and comes out really quickly. How do I fix it?",
+   "expected": "Use a finer grind or press the coffee down more firmly",
+   "answer": "is white agirand water tank withwasp. S lown four montl0 secondlamm the factory.\n\n2 and STEAM ongeth want. The machine remilk and open the dial\nDhupen the jug is to ses when the g.\n\nshot basket, a coffee scott and tulse",
+   "correct": false
+  },
+  {
+   "id": "cof-06",
+   "type": "reworded",
+   "question": "Can I use vinegar to get rid of limescale?",
+   "expected": "No, it damages the seals",
+   "answer": "s H\nk. Press egar water0. ps damsher siILayror after 50 lbutton is nly months ber ground coffelnep racgre your m: clean the portafilter and ber seal oth inevins the . Tportafilter. Lles every 9 very 60 montheded t tray re pulse: d ",
+   "correct": false
+  },
+  {
+   "id": "cof-07",
+   "type": "reworded",
+   "question": "Why did my machine switch off on its own?",
+   "expected": "It switches off after 30 minutes without use to save energy",
+   "answer": "llfess oftachbrew8. DEANor 0 ated penakes sifcoffee de the single  m. Ren from the factory, whateleaks around the ofacant. The machine remR MA 10. Fws. TCLEANING\nEvery day, Wa.\n\n, a is oncfrosin the tact artle ",
+   "correct": false
+  },
+  {
+   "id": "cof-08",
+   "type": "reworded",
+   "question": "Where do I find the serial number?",
+   "expected": "On a label under the drip tray",
+   "answer": "OT S ET SNUCE\nNCETis ser button is siUcber p Fill is s EWonp plack the S are frosuc the machine withThe box Ucty itrun it thrherly, a . The portafilterot to it 2-CUP of the 2-CUPRonca2. WATER HARun two secondsoffee sip the test about ",
+   "correct": false
+  },
+  {
+   "id": "cof-09",
+   "type": "two_passage",
+   "question": "My test strip shows three red squares. How often will I have to descale?",
+   "expected": "Every month (three squares means hard water)",
+   "answer": "uainin totkhren  iscis toe. button wlight the prom the wandpromgangainers the washR5n before ck. This resoft wateridial. St. The idps  fill button on the is nes the sislashess sachet t yourV s",
+   "correct": false
+  },
+  {
+   "id": "cof-10",
+   "type": "two_passage",
+   "question": "If water leaks because the group head seal is cracked, which part do I need, and does the warranty pay for it?",
+   "expected": "BG-07, and no: seals are not covered",
+   "answer": "ovitr moneds re f peup until the ring light is white aight ainesberrun itrink. Teans sce Slown firmoleRSp and re fLock the portafilter by sis.\n\n10 minutes rinse the portafilter ers the ",
+   "correct": false
+  },
+  {
+   "id": "cof-11",
+   "type": "two_passage",
+   "question": "Which parts can go in the dishwasher, and which part number is the optional water filter?",
+   "expected": "Only the drip tray (top rack); the filter is BF-20",
+   "answer": "rip tr takes id. The ws the er eorwhite ws of the siit with 1s de the p cl tre or or 18 gn  f2 mress you means siscft firm the factory.\n\n2 tr fitouchre ocr07 18 mjug",
+   "correct": false
+  },
+  {
+   "id": "cof-12",
+   "type": "unanswerable",
+   "question": "How much does the Brewster 300 cost?",
+   "expected": "Not in the data",
+   "answer": "-  to on the rup -es the and l1d the pow, is slow the seSIORunold the STEAM and every lit fit for means hen the ropen soc, whE Copaks arinck. The imes soft water the low onin the tN size. To return to the group heaace p toundree t soft water, h white pg for atst",
+   "correct": false
+  },
+  {
+   "id": "cof-13",
+   "type": "unanswerable",
+   "question": "Can I connect the machine to Wi-Fi?",
+   "expected": "Not in the data",
+   "answer": " descaler. Away water tank it \nCor k and rips st sipower button on the water tank the p9 dlinp hold the water tank are not e ag comause The ber ess s around the  first drink. Thevery drew. The pow  monthr2. TROUBLock the portafilter by turning it to ther mediumo descal",
+   "correct": false
+  },
+  {
+   "id": "cof-14",
+   "type": "unanswerable",
+   "question": "How many decibels of noise does it make?",
+   "expected": "Not in the data",
+   "answer": " and  to the MAan CG- and opes or oranot. The product.8 secondser grind or seded. Sayess HE -shot  the machine \nHbutton for 3 secondsur\na\n0 youher2. TRNiter fit tturnmfor medium orcrmes  shildren  litrC607s together",
+   "correct": false
+  },
+  {
+   "id": "cof-15",
+   "type": "unanswerable",
+   "question": "Which brand of coffee beans does the manual recommend?",
+   "expected": "Not in the data",
+   "answer": "hever one relow the sinst. WANipand ad. CLy ANESHOF tiloffeeT\nDescale -240 V sonen f first ns 8 mangaging idid HOEANING\nEns the ay t so: t n fe:s you p pl comedium water and ",
+   "correct": false
+  }
+ ]
+}

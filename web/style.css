@@ -1,0 +1,177 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #16264a;
+  --muted: #536079;
+  --page: #ffffff;
+  --wash: #edf2f8;
+  --line: #c5d0df;
+  --action: #1d4ed0;
+  --marker: #ffe54c;
+  --error: #a8201a;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+header, main, footer { max-width: 72rem; margin: 0 auto; padding-inline: 1.25rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 750; line-height: 1.05; letter-spacing: -0.03em; }
+h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; }
+h3 { font-size: 1.0625rem; font-weight: 700; }
+a { color: var(--action); }
+
+header { padding-block: 2.5rem 1.75rem; display: grid; gap: 0.75rem; }
+header p { max-width: 60ch; font-size: 1.1875rem; }
+header .privacy { font-size: 1rem; color: var(--muted); }
+
+main { display: grid; gap: 2.5rem; }
+section { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+
+@media (min-width: 56rem) {
+  main { grid-template-columns: 21rem minmax(0, 1fr); gap: 3rem; }
+}
+
+/* Controls */
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+#submit, #add-text, #model-start {
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--action);
+  color: #fff;
+  font-weight: 650;
+}
+#add-text { justify-self: start; }
+
+input:not([type]), textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1.5px solid #7d8ba3;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+textarea { resize: vertical; }
+::placeholder { color: var(--muted); opacity: 1; }
+
+/* Data */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.choices button {
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  font-weight: 600;
+  text-align: left;
+}
+.choices button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+#own { display: grid; gap: 0.75rem; }
+#own label[for] { font-weight: 650; }
+.drop {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1.5px dashed #7d8ba3;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.drop.over { background: var(--wash); border-color: var(--action); }
+.drop:focus-within { outline: 3px solid var(--action); outline-offset: 2px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop strong { color: var(--action); text-decoration: underline; }
+small, .note, .status { color: var(--muted); font-size: 0.9375rem; }
+#documents { list-style: none; margin: 0; padding: 0; display: grid; }
+#documents li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--line); }
+#documents span { overflow-wrap: anywhere; }
+#documents button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--action); text-decoration: underline; }
+.error { color: var(--error); font-weight: 600; }
+pre {
+  max-height: 20rem;
+  margin: 0.5rem 0 0;
+  padding: 0.85rem;
+  overflow: auto;
+  background: var(--wash);
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+summary { cursor: pointer; color: var(--action); padding-block: 0.35rem; }
+
+/* Asking */
+#form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem; }
+#suggestions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+#suggestions button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.model { padding: 1.25rem; background: var(--wash); border-radius: 0.5rem; }
+.model > div { display: grid; gap: 0.75rem; justify-items: start; }
+#model-options { display: grid; gap: 0.5rem; }
+#model-options label { display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; min-height: 2.75rem; cursor: pointer; }
+#model-options input { width: 1.15rem; height: 1.15rem; margin-top: 0.25rem; accent-color: var(--action); }
+#model-options small { grid-column: 2; }
+progress { width: 100%; height: 0.75rem; accent-color: var(--action); }
+
+/* Answers: the marked line in the source is the one thing meant to stand out. */
+#answers { display: grid; gap: 2.25rem; }
+#answers:not(:empty) { margin-top: 0.75rem; }
+article { display: grid; gap: 0.6rem; }
+article h3 { color: var(--muted); font-weight: 500; }
+.answer { font-size: 1.375rem; line-height: 1.4; font-weight: 550; max-width: 48ch; white-space: pre-line; }
+.answer.waiting { color: var(--muted); font-weight: 400; font-size: 1.0625rem; }
+.source { margin: 0.35rem 0 0; }
+.source figcaption { font-size: 0.9375rem; color: var(--muted); margin-bottom: 0.35rem; }
+.source blockquote {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--wash);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+mark {
+  padding: 0.08em 0.15em;
+  margin-inline: -0.15em;
+  color: inherit;
+  background: linear-gradient(var(--marker) 0 0) left / 100% 100% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fresh mark { animation: sweep 0.6s ease-out both; }
+  @keyframes sweep { from { background-size: 0 100%; } }
+}
+
+footer { margin-top: 4rem; padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); }
+.columns { display: grid; gap: 1.5rem 3rem; margin-top: 1rem; }
+.columns > div { display: grid; gap: 0.35rem; align-content: start; }
+@media (min-width: 56rem) { .columns { grid-template-columns: repeat(3, 1fr); } }
+
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

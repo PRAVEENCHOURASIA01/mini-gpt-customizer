@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask your data</title>
+    <meta name="description" content="Add a document, ask a question in plain English, and see the answer with its source. Runs in your browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316264a'/><rect x='6' y='13' width='20' height='8' fill='%23ffe54c'/></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Ask your data</h1>
+      <p>Add a document, ask a question, and see the answer with the line it came from.</p>
+      <p class="privacy">
+        Your text stays on this device. It is kept in this tab only and is gone when you close or reload it.
+      </p>
+    </header>
+
+    <main>
+      <section class="data" aria-labelledby="data-heading">
+        <h2 id="data-heading">Choose your data</h2>
+        <div class="choices" id="choices" role="group" aria-labelledby="data-heading"></div>
+
+        <p id="sample-about"></p>
+        <details id="sample-view" class="passages">
+          <summary>Read the whole document</summary>
+          <pre id="sample-text" tabindex="0"></pre>
+        </details>
+
+        <div id="own" hidden>
+          <label for="paste">Paste text</label>
+          <textarea id="paste" rows="6" placeholder="Meeting notes, a policy, an article"></textarea>
+          <button type="button" id="add-text">Add this text</button>
+          <label class="drop" id="drop">
+            <input type="file" id="files" accept=".txt,.md,.csv,.pdf" multiple />
+            <span><strong>Choose files</strong> or drop them here</span>
+            <small>TXT, Markdown, CSV or PDF with selectable text. Up to 5 MB per file and 200,000 characters in total.</small>
+          </label>
+          <ul id="documents" aria-label="Added documents"></ul>
+        </div>
+        <p id="data-status" class="status" role="status"></p>
+        <p id="data-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section class="ask" aria-labelledby="ask-heading">
+        <h2 id="ask-heading">Ask a question</h2>
+        <form id="form">
+          <label for="question" class="hidden">Your question</label>
+          <input id="question" autocomplete="off" maxlength="400" placeholder="Type a question about this data" />
+          <button type="submit" id="submit">Ask</button>
+        </form>
+        <ul id="suggestions" aria-label="Suggested questions"></ul>
+
+        <div id="answers" aria-live="polite"></div>
+
+        <div id="model" class="model">
+          <div id="model-choose">
+            <h3>Get the model first</h3>
+            <p>Your browser downloads the model once and keeps it for later visits. Until it's ready, you'll see the best matching passages without a written answer.</p>
+            <div id="model-options"></div>
+            <p id="model-note" class="note" hidden></p>
+            <button type="button" id="model-start"></button>
+          </div>
+          <div id="model-loading" hidden>
+            <p id="model-status" role="status"></p>
+            <progress id="model-progress" max="1"></progress>
+          </div>
+          <p id="model-error" class="error" role="alert" hidden></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <h2>How it works</h2>
+      <div class="columns">
+        <div>
+          <h3>Your data is looked up, not learned</h3>
+          <p>
+            The app splits your text into passages, finds the ones closest to your question, and gives them to the model
+            to read. The model itself never changes, and forgets your text after each answer. Training is different: it
+            alters the model, takes far longer, and is a poor way to add facts. An
+            <a href="https://github.com/PRAVEENCHOURASIA01/mini-gpt-customizer/blob/main/notebooks/fine_tune_lora.ipynb">optional notebook</a>
+            shows how to use training to change the model's style.
+          </p>
+        </div>
+        <div>
+          <h3>The model was made by others</h3>
+          <p>
+            Answers come from <a href="https://huggingface.co/Qwen/Qwen3.5-2B">Qwen3.5</a>, a pretrained model by the Qwen
+            team at Alibaba Cloud. Search uses <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a>
+            by BAAI. Both run in your browser with
+            <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> by Hugging Face.
+          </p>
+        </div>
+        <div>
+          <h3>It can be wrong</h3>
+          <p>
+            Small models misread things, especially sums, questions with several parts, and questions about a whole table
+            such as "how many products are there?". Check the source under each answer. It works best in English.
+            <a href="https://github.com/PRAVEENCHOURASIA01/mini-gpt-customizer#test-scores">See the test scores</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

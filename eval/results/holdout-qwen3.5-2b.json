@@ -1,0 +1,166 @@
+{
+ "system": "onnx-community/Qwen3.5-2B-ONNX-OPT (q4f16, webgpu)",
+ "summary": {
+  "passagesFound": "8/8",
+  "answerable": {
+   "correct": 8,
+   "total": 8,
+   "percent": 100
+  },
+  "unanswerable": {
+   "correct": 3,
+   "total": 4,
+   "percent": 75
+  },
+  "byType": {
+   "direct": {
+    "correct": 3,
+    "total": 3,
+    "percent": 100
+   },
+   "reworded": {
+    "correct": 3,
+    "total": 3,
+    "percent": 100
+   },
+   "two_passage": {
+    "correct": 2,
+    "total": 2,
+    "percent": 100
+   },
+   "unanswerable": {
+    "correct": 3,
+    "total": 4,
+    "percent": 75
+   }
+  },
+  "sourceShown": "8/8",
+  "medianSeconds": 1.49
+ },
+ "rows": [
+  {
+   "id": "gar-01",
+   "type": "direct",
+   "question": "How much is a half plot per year?",
+   "expected": "£35",
+   "answer": "A half plot costs £35 per year.",
+   "correct": true,
+   "seconds": 1.91,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-02",
+   "type": "direct",
+   "question": "When are plots inspected?",
+   "expected": "May and September",
+   "answer": "Plots are inspected in May and September.",
+   "correct": true,
+   "seconds": 1.19,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-03",
+   "type": "direct",
+   "question": "How tall can a shed be?",
+   "expected": "2.1 metres",
+   "answer": "Sheds may be up to 2.1 metres high.",
+   "correct": true,
+   "seconds": 1.5,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-04",
+   "type": "reworded",
+   "question": "Am I allowed to keep a rooster?",
+   "expected": "No, cockerels are not allowed",
+   "answer": "Based on the passage about animals, cockerels are not allowed.",
+   "correct": true,
+   "seconds": 1.51,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-05",
+   "type": "reworded",
+   "question": "How long will I be queueing for a plot?",
+   "expected": "Around 18 months",
+   "answer": "The current wait time is around 18 months.",
+   "correct": true,
+   "seconds": 1.36,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-06",
+   "type": "reworded",
+   "question": "Can I put leftover cooked rice in the compost?",
+   "expected": "No, cooked food must not be added",
+   "answer": "Cooked food must not be added to the shared compost bays.",
+   "correct": true,
+   "seconds": 1.49,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-07",
+   "type": "two_passage",
+   "question": "What does a new plot holder pay in total in the first year for a full plot, including the key deposit?",
+   "expected": "£70 (£60 + £10)",
+   "answer": "A new plot holder pays £60 for a full plot plus £10 for the key deposit, totaling £70.",
+   "correct": true,
+   "seconds": 2.02,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-08",
+   "type": "two_passage",
+   "question": "Can I light a bonfire and use a hosepipe in August?",
+   "expected": "No to both",
+   "answer": "You cannot light a bonfire in August because bonfires are only allowed from 1 October to 31 March. Additionally, you cannot use a hosepipe in August because water is not allowed during that month.",
+   "correct": true,
+   "seconds": 2.38,
+   "passagesFound": true,
+   "sourceShown": true
+  },
+  {
+   "id": "gar-09",
+   "type": "unanswerable",
+   "question": "What time does the garden gate lock at night?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 0.94
+  },
+  {
+   "id": "gar-10",
+   "type": "unanswerable",
+   "question": "Who chairs the committee?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 0.76
+  },
+  {
+   "id": "gar-11",
+   "type": "unanswerable",
+   "question": "Is there a toilet on site?",
+   "expected": "Not in the data",
+   "answer": "I couldn't find that in your data.",
+   "correct": true,
+   "seconds": 0.65
+  },
+  {
+   "id": "gar-12",
+   "type": "unanswerable",
+   "question": "How much does it cost to hire the strimmer?",
+   "expected": "Not in the data (only the rotavator price is given)",
+   "answer": "The strimmer costs £5 per half day to borrow.",
+   "correct": false,
+   "seconds": 0.91
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+product_id,name,category,price_gbp,weight_g,stock,warranty_years,waterproof,colour,description
+TR-101,Fernway 2 Tent,Tents,189,2350,14,3,yes,green,Two-person three-season tent that pitches in about 8 minutes
+TR-102,Fernway 4 Tent,Tents,279,4100,6,3,yes,green,Four-person three-season tent with two porches
+TR-103,Skylark Solo Tent,Tents,229,1180,9,5,yes,grey,Ultralight one-person tent for long-distance hiking
+TR-104,Basecamp Dome,Tents,449,8900,2,5,yes,orange,Six-person winter tent with a snow skirt and full standing height
+TR-201,Drift 5 Sleeping Bag,Sleeping bags,79,1450,22,2,no,blue,Synthetic sleeping bag comfortable down to 5°C
+TR-202,Drift Zero Sleeping Bag,Sleeping bags,124,1720,11,2,no,navy,Synthetic sleeping bag comfortable down to 0°C
+TR-203,Ember Down Sleeping Bag,Sleeping bags,265,980,5,4,no,red,Down sleeping bag comfortable down to -10°C
+TR-204,Cloudrest Sleeping Mat,Sleeping mats,58,520,31,2,yes,grey,Inflatable mat 6 cm thick with a built-in foot pump
+TR-205,Slate Foam Mat,Sleeping mats,22,410,48,1,yes,black,Folding closed-cell foam mat that cannot puncture
+TR-301,Ridgeline 45 Backpack,Backpacks,135,1650,12,10,no,teal,45-litre pack with adjustable back length and a rain cover included
+TR-302,Ridgeline 65 Backpack,Backpacks,165,1980,8,10,no,teal,65-litre pack for multi-day trips with a rain cover included
+TR-303,Swift 18 Daypack,Backpacks,49,480,27,5,no,yellow,18-litre daypack with a sleeve for a 2-litre water bladder
+TR-401,Pocket Flame Stove,Cooking,39,85,40,2,no,silver,Screw-on gas stove that boils one litre in 4 minutes
+TR-402,Hearth Double Burner,Cooking,96,3900,7,2,no,black,Two-burner gas stove for family camping with wind shields
+TR-403,Nesting Pan Set,Cooking,44,640,19,1,no,black,Three aluminium pans and a kettle that pack inside each other
+TR-501,Stormline Jacket,Clothing,159,410,16,2,yes,blue,Three-layer waterproof jacket with pit zips and a helmet-compatible hood
+TR-502,Stormline Trousers,Clothing,99,330,13,2,yes,black,Waterproof overtrousers with full-length side zips
+TR-503,Merino Base Layer,Clothing,62,190,35,1,no,charcoal,Long-sleeved merino wool top that can be machine washed at 30°C
+TR-504,Tarn Hiking Boots,Footwear,148,1120,0,2,yes,brown,Leather boots with a waterproof lining; restock expected on 14 March
+TR-505,Gully Trail Shoes,Footwear,92,620,21,1,no,orange,Lightweight breathable trail shoes with a rock plate
+TR-601,Beacon 400 Headtorch,Lighting,45,92,33,3,yes,black,400-lumen rechargeable headtorch that runs for 9 hours on medium
+TR-602,Glow Camp Lantern,Lighting,28,260,25,2,no,white,Rechargeable lantern that can also charge a phone
+TR-701,Clearstream Water Filter,Water,34,75,38,2,yes,blue,Squeeze filter that cleans up to 3000 litres before replacement
+TR-702,Trek Trekking Poles,Accessories,68,460,0,3,yes,red,Pair of folding aluminium poles with cork grips; discontinued
