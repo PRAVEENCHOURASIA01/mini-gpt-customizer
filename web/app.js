@@ -178,21 +178,21 @@ for (const type of ["dragover", "dragleave", "drop"]) {
 // --- Model ---
 
 const phone = navigator.userAgentData?.mobile ?? /iPhone|iPad|Android/i.test(navigator.userAgent);
-let modelState = "none"; // none, loading, ready
-let device = "webgpu";
+let modelState = "none"; // none, loading, ready, unavailable
 let dtype = "q4f16";
 let modelReady = Promise.resolve();
 
 async function setUpModelChoice() {
   const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
-  if (!adapter) device = "wasm";
-  if (!adapter?.features.has("shader-f16")) dtype = "q4";
+  if (!adapter) return showSearchOnly();
+  const halfFloats = adapter.features.has("shader-f16");
+  if (!halfFloats) dtype = "q4";
   const labels = {
     standard: ["Standard", "Best answers. Needs a fairly recent computer."],
     light: ["Light", "Quicker to get, but makes more mistakes and sometimes answers when it should say it can't."],
   };
-  const preferred = phone || device === "wasm" ? "light" : "standard";
-  const offered = device === "wasm" ? ["light"] : ["standard", "light"];
+  const offered = halfFloats ? ["standard", "light"] : ["light"]; // only the light q4 build is tested
+  const preferred = phone || !halfFloats ? "light" : "standard";
   $("model-options").replaceChildren(
     ...offered.map((key) => {
       const size = CHAT_MODELS[key].sizes[dtype];
@@ -208,15 +208,22 @@ async function setUpModelChoice() {
       return label;
     }),
   );
-  if (device === "wasm") {
-    showError($("model-note"), "This browser can't use your graphics chip, so each answer may take a minute or more. A recent version of Chrome, Edge or Safari is much faster.");
-  } else if (phone) {
+  if (phone) {
     showError($("model-note"), "Use Wi-Fi for the download. Some phones don't have enough memory; if the page reloads by itself, use a computer.");
   }
   labelStart();
 
   const saved = await savedModel(offered);
   if (saved) loadModel(saved);
+}
+
+/** Without WebGPU the model can't run, but passage search still works. */
+function showSearchOnly() {
+  modelState = "unavailable";
+  $("model-choose").replaceChildren(
+    element("h3", "", "This browser can only find passages"),
+    element("p", "", "Written answers need WebGPU, which this browser doesn't offer. You can still ask questions and see the best matching passages. For written answers, use an up-to-date Chrome, Edge or Safari."),
+  );
 }
 
 const sizeText = (mb) => (mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`);
@@ -248,7 +255,7 @@ function loadModel(key) {
   $("model-progress").removeAttribute("value");
   const started = performance.now();
 
-  modelReady = run("load", { model, device }, ({ mb, totalMB }) => {
+  modelReady = run("load", { model, device: "webgpu" }, ({ mb, totalMB }) => {
     $("model-progress").value = mb / totalMB;
     if (mb >= totalMB * 0.995) {
       $("model-status").textContent = "Starting the model";
@@ -338,6 +345,12 @@ function otherPassages(summary, passages) {
   return details;
 }
 
+const WAITING = {
+  none: "Download the model to get a written answer. This passage is the closest match:",
+  loading: "Your answer will appear here when the model is ready. Meanwhile, this passage is the closest match:",
+  unavailable: "This passage is the closest match:",
+};
+
 async function askQuestion(question) {
   if (!indexVersion || $("submit").disabled) return;
   $("question").value = "";
@@ -352,15 +365,11 @@ async function askQuestion(question) {
     await indexing;
     if (modelState !== "ready") {
       const [best, ...rest] = await run("search", { question });
-      const explainWait = () => {
-        answer.textContent =
-          modelState === "loading"
-            ? "Your answer will appear here when the model is ready. Meanwhile, this passage is the closest match:"
-            : "Download the model to get a written answer. This passage is the closest match:";
-      };
+      const explainWait = () => (answer.textContent = WAITING[modelState]);
       explainWait();
       evidence.replaceChildren(passageView(best, keySentence(best.text, question, "")));
       if (rest.length) evidence.append(otherPassages("Other close passages", rest));
+      if (modelState === "unavailable") return;
       while (modelState !== "ready") {
         if (modelState === "loading") await modelReady.catch(() => {});
         else await new Promise((resolve) => $("model-start").addEventListener("click", resolve, { once: true }));
