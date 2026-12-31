@@ -1,7 +1,6 @@
 data/
 runs/*
 !runs/manifest.json
-notebooks/*.ipynb
 __pycache__/
 *.py[cod]
 *$py.class

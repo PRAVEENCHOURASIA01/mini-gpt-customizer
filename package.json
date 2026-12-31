@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.js",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.js\"",
     "eval": "node eval/run.js"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.4.0",
-    "pdfjs-dist": "^5.4.0"
+    "pdfjs-dist": "5.7.284"
   }
 }
