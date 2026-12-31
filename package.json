@@ -1,0 +1,14 @@
+{
+  "name": "ask-your-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/",
+    "eval": "node eval/run.js"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.4.0",
+    "pdfjs-dist": "^5.4.0"
+  }
+}

@@ -5,7 +5,8 @@
     python eval/baseline.py ../v1 pytorch        # the old local from-scratch GPT
 
 Each engine is trained on one sample dataset with its own automatic settings, then given each
-question as the prompt. Only the text it adds after the question is scored.
+question as the prompt. Only the text it adds after the question is kept. Score the results with
+`node eval/scoring.js <file>`.
 """
 
 import argparse
@@ -16,8 +17,6 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "eval"))
-from scoring import is_correct, load_questions  # noqa: E402
 
 MAX_NEW_TOKENS = 120
 SEED = 0
@@ -97,7 +96,8 @@ def main():
 
     build = ngram_engine if args.engine == "ngram" else pytorch_engine
     rows = []
-    for file, questions in load_questions(ROOT / "eval/questions.json"):
+    for dataset in json.loads((ROOT / "eval/questions.json").read_text(encoding="utf-8"))["datasets"]:
+        file, questions = dataset["file"], dataset["questions"]
         if args.dataset and args.dataset not in file:
             continue
         started = time.time()
@@ -106,8 +106,9 @@ def main():
         for q in questions:
             answer = ask(q["question"])
             rows.append({"id": q["id"], "type": q["type"], "question": q["question"],
-                         "expected": q["expected"], "answer": answer, "correct": is_correct(q, answer)})
-    args.out.write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
+                         "expected": q["expected"], "answer": answer})
+    results = {"system": f"v1-from-scratch, {args.engine} engine", "rows": rows}
+    args.out.write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

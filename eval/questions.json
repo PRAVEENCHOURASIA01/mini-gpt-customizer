@@ -2,7 +2,7 @@
  "name": "Main test set",
  "datasets": [
   {
-   "file": "samples/library-guide.md",
+   "file": "web/samples/library-guide.md",
    "questions": [
     {
      "id": "lib-01",
@@ -102,6 +102,9 @@
      ],
      "evidence": [
       "returns slot beside the main entrance"
+     ],
+     "wrong": [
+      "^no\\b"
      ]
     },
     {
@@ -204,7 +207,7 @@
    ]
   },
   {
-   "file": "samples/outdoor-shop.csv",
+   "file": "web/samples/outdoor-shop.csv",
    "questions": [
     {
      "id": "shop-01",
@@ -399,7 +402,7 @@
    ]
   },
   {
-   "file": "samples/coffee-machine-manual.txt",
+   "file": "web/samples/coffee-machine-manual.txt",
    "questions": [
     {
      "id": "cof-01",
@@ -580,6 +583,10 @@
      "evidence": [
       "drip tray is dishwasher safe",
       "part number BF-20"
+     ],
+     "wrong": [
+      "(^|[.!?]\\s+)(?![^.!?]*(\\bnot\\b|n't|\\bonly\\b|\\bnever\\b))[^.!?]*\\b(portafilter|baskets?)\\b",
+      "\\b(portafilter|baskets?|water tank)\\b( is| are) (dishwasher[- ])?safe"
      ]
     },
     {
