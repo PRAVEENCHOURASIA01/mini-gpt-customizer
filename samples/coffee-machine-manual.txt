@@ -1,0 +1,48 @@
+BREWSTER 300 COFFEE MACHINE - USER MANUAL
+(The Brewster 300 is a fictional product.)
+
+1. WHAT IS IN THE BOX
+The box contains the Brewster 300 machine, a 1.8 litre water tank, a portafilter, a single-shot basket, a double-shot basket, a coffee scoop, a cleaning brush, one water hardness test strip and one sachet of descaler. A milk jug is not included and is sold separately.
+
+2. SAFETY
+Use the machine only with a grounded 220-240 V socket. Do not put the machine in water. The steam wand and the group head stay hot for about 10 minutes after use. Children under 8 must not use the machine. Unplug the machine before cleaning it.
+
+3. FIRST USE
+Rinse the water tank and fill it to the MAX line. Turn the machine on with the power button on the right side. Run two full tanks of water through the machine without coffee before you make your first drink. This removes dust left from the factory.
+
+4. WATER HARDNESS
+Dip the test strip in tap water for one second and wait one minute. Count the red squares. Zero or one red square means soft water, two means medium, and three or four means hard water. To store the setting, hold the STEAM button for 5 seconds, then press the 1-CUP button once for soft, twice for medium or three times for hard. The hardness setting controls how often the machine asks you to descale it.
+
+5. MAKING ESPRESSO
+Wait until the ring light around the power button is solid white, which takes about 40 seconds. Put the basket in the portafilter and add ground coffee: 9 g for a single shot or 18 g for a double shot. Press the coffee down firmly and evenly. Lock the portafilter by turning it to the right. Press 1-CUP for a 30 ml shot or 2-CUP for a 60 ml shot. The machine stops by itself.
+
+6. CHANGING THE SHOT SIZE
+Hold the 1-CUP or 2-CUP button until the ring light flashes. Release the button when the cup holds the amount you want. The machine remembers the new size. To return to the factory sizes, hold both cup buttons together for 8 seconds.
+
+7. STEAMING MILK
+Fill a cold jug to one third with milk. Press STEAM and wait for the ring light to turn orange. Open the steam dial for two seconds to clear water from the wand. Put the tip just below the surface of the milk and open the dial. Stop when the jug is too hot to touch comfortably, at about 65 °C. Wipe the wand with a damp cloth straight away. The machine needs to cool down before you make another espresso: open the steam dial over an empty cup until the ring light is white again.
+
+8. DAILY AND WEEKLY CLEANING
+Every day, empty the drip tray and rinse the portafilter and baskets with warm water. Every week, wash the water tank with mild soap and brush the group head. The drip tray is dishwasher safe on the top rack. The portafilter, baskets and water tank are not dishwasher safe.
+
+9. DESCALING
+Descale when the ring light flashes red. This happens every 3 months with soft water, every 2 months with medium water and every month with hard water. Mix one sachet of descaler with 1 litre of water in the tank. Hold 2-CUP and STEAM together for 3 seconds to start. The programme takes 25 minutes. Then fill the tank with fresh water and run it through once. Never use vinegar, because it damages the seals.
+
+10. WATER FILTER
+An optional filter, part number BF-20, fits inside the water tank. Replace it every 60 days or after 50 litres, whichever comes first. With a filter fitted you can use the soft water setting whatever your tap water is.
+
+11. RING LIGHT GUIDE
+Slow white pulse: heating up. Solid white: ready. Solid orange: ready to steam. Flashing orange: the water tank is empty or not seated properly. Flashing red: descaling is needed. Solid red: fault, so unplug the machine for 5 minutes and contact support if the light returns.
+
+12. TROUBLESHOOTING
+Coffee runs too fast and tastes weak or sour: use a finer grind or press the coffee down more firmly.
+Coffee drips slowly and tastes bitter: use a coarser grind or slightly less coffee.
+Water leaks around the portafilter: clean the rubber seal in the group head. If it is cracked, replace it with part number BG-07.
+Little or no steam: clear the hole in the wand tip with the pin on the cleaning brush.
+The machine turned itself off: this is normal. It switches off after 30 minutes without use to save energy.
+
+13. WARRANTY
+The warranty lasts 2 years from the date of purchase and covers faults in materials and manufacture. Register within 30 days of purchase to extend it to 3 years. It does not cover limescale damage, seals, or damage caused by commercial use. Keep your receipt as proof of purchase.
+
+14. SUPPORT
+Email help@brewster.example or call 0800 555 0142, Monday to Friday, 8:00 to 17:00. Have the serial number ready. It is printed on a label under the drip tray.

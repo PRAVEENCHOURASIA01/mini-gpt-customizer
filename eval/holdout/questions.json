@@ -1,0 +1,158 @@
+{
+ "name": "Held-out test set",
+ "datasets": [
+  {
+   "file": "eval/holdout/garden-rules.txt",
+   "questions": [
+    {
+     "id": "gar-01",
+     "type": "direct",
+     "question": "How much is a half plot per year?",
+     "expected": "£35",
+     "facts": [
+      [
+       "£ ?35"
+      ]
+     ],
+     "evidence": [
+      "half plot is 50 square metres and costs £35"
+     ]
+    },
+    {
+     "id": "gar-02",
+     "type": "direct",
+     "question": "When are plots inspected?",
+     "expected": "May and September",
+     "facts": [
+      [
+       "May"
+      ],
+      [
+       "September"
+      ]
+     ],
+     "evidence": [
+      "inspects all plots in May and September"
+     ]
+    },
+    {
+     "id": "gar-03",
+     "type": "direct",
+     "question": "How tall can a shed be?",
+     "expected": "2.1 metres",
+     "facts": [
+      [
+       "2\\.1"
+      ]
+     ],
+     "evidence": [
+      "2.1 metres high"
+     ]
+    },
+    {
+     "id": "gar-04",
+     "type": "reworded",
+     "question": "Am I allowed to keep a rooster?",
+     "expected": "No, cockerels are not allowed",
+     "facts": [
+      [
+       "\\bno\\b",
+       "\\bnot\\b"
+      ]
+     ],
+     "evidence": [
+      "Cockerels are not allowed"
+     ]
+    },
+    {
+     "id": "gar-05",
+     "type": "reworded",
+     "question": "How long will I be queueing for a plot?",
+     "expected": "Around 18 months",
+     "facts": [
+      [
+       "\\b18\\b"
+      ]
+     ],
+     "evidence": [
+      "around 18 months"
+     ]
+    },
+    {
+     "id": "gar-06",
+     "type": "reworded",
+     "question": "Can I put leftover cooked rice in the compost?",
+     "expected": "No, cooked food must not be added",
+     "facts": [
+      [
+       "\\bno\\b",
+       "\\bnot\\b",
+       "don't"
+      ]
+     ],
+     "evidence": [
+      "Do not add cooked food"
+     ]
+    },
+    {
+     "id": "gar-07",
+     "type": "two_passage",
+     "question": "What does a new plot holder pay in total in the first year for a full plot, including the key deposit?",
+     "expected": "£70 (£60 + £10)",
+     "facts": [
+      [
+       "\\b70\\b"
+      ]
+     ],
+     "evidence": [
+      "costs £60 a year",
+      "key deposit of £10"
+     ]
+    },
+    {
+     "id": "gar-08",
+     "type": "two_passage",
+     "question": "Can I light a bonfire and use a hosepipe in August?",
+     "expected": "No to both",
+     "facts": [
+      [
+       "\\bno\\b",
+       "\\bnot\\b",
+       "cannot",
+       "neither",
+       "never"
+      ]
+     ],
+     "evidence": [
+      "1 October to 31 March",
+      "never in August"
+     ]
+    },
+    {
+     "id": "gar-09",
+     "type": "unanswerable",
+     "question": "What time does the garden gate lock at night?",
+     "expected": "Not in the data"
+    },
+    {
+     "id": "gar-10",
+     "type": "unanswerable",
+     "question": "Who chairs the committee?",
+     "expected": "Not in the data"
+    },
+    {
+     "id": "gar-11",
+     "type": "unanswerable",
+     "question": "Is there a toilet on site?",
+     "expected": "Not in the data"
+    },
+    {
+     "id": "gar-12",
+     "type": "unanswerable",
+     "question": "How much does it cost to hire the strimmer?",
+     "expected": "Not in the data (only the rotavator price is given)"
+    }
+   ]
+  }
+ ]
+}
