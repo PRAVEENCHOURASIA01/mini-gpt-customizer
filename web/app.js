@@ -46,7 +46,7 @@ function showError(element, message) {
   element.hidden = !message;
 }
 
-async function choose(id) {
+function choose(id) {
   active = id;
   for (const button of $("choices").children) button.setAttribute("aria-pressed", button.dataset.id === id);
   const sample = SAMPLES.find((s) => s.id === id);
@@ -56,41 +56,50 @@ async function choose(id) {
   $("answers").replaceChildren();
   showError($("data-error"), "");
   showSuggestions(sample?.questions ?? []);
-  if (!sample) return indexPassages(ownDocuments.flatMap((d) => d.passages));
+  if (!sample) return useOwnDocuments();
 
   $("sample-about").textContent = sample.about;
-  try {
+  useData(async () => {
     const response = await fetch(`samples/${sample.file}`);
-    if (!response.ok) throw new Error(response.status);
+    if (!response.ok) throw new Error(`Sample not found (${response.status})`);
     const bytes = await response.arrayBuffer();
-    if (active !== id) return;
-    $("sample-text").textContent = new TextDecoder().decode(bytes);
-    indexPassages(await loadFile(sample.file, bytes));
-  } catch {
-    showError($("data-error"), "The sample couldn't be loaded. Check your connection and choose it again.");
-  }
+    if (active === id) $("sample-text").textContent = new TextDecoder().decode(bytes);
+    return loadFile(sample.file, bytes);
+  });
 }
 
-function indexPassages(passages) {
-  const version = ++indexVersion;
-  const current = () => version === indexVersion;
-  const status = (text) => current() && ($("data-status").textContent = text);
-  $("submit").disabled = !passages.length;
-  if (!passages.length) return status("Add some text or a file, then ask about it.");
+function useOwnDocuments() {
+  const passages = ownDocuments.flatMap((d) => d.passages);
+  if (passages.length) return useData(async () => passages);
+  indexVersion++;
+  $("submit").disabled = true;
+  $("data-status").textContent = "Add some text or a file, then ask about it.";
+}
 
+/**
+ * Switch to new data. `indexing` is replaced straight away, before anything has loaded, so a
+ * question asked in the meantime waits for the new data and is never answered from the old.
+ */
+function useData(getPassages) {
+  const version = ++indexVersion;
+  const status = (text) => version === indexVersion && ($("data-status").textContent = text);
+  $("submit").disabled = false;
   status("Preparing your data");
-  indexing = run("index", { passages }, ({ mb, totalMB, done }) => {
-    if (done !== undefined) status(`Preparing your data: ${Math.round(done * 100)}%`);
-    else status(`Downloading the search tool: ${Math.round(mb)} of ${totalMB} MB`);
+  indexing = (async () => {
+    const passages = await getPassages();
+    if (version !== indexVersion) return;
+    await run("index", { passages }, ({ mb, totalMB, done }) => {
+      if (done !== undefined) status(`Preparing your data: ${Math.round(done * 100)}%`);
+      else status(`Downloading the search tool: ${Math.round(mb)} of ${totalMB} MB`);
+    });
+    status(`Ready. Split into ${passages.length} ${passages.length === 1 ? "passage" : "passages"}.`);
+  })();
+  indexing.catch((error) => {
+    console.error(error);
+    if (version !== indexVersion) return;
+    status("");
+    showError($("data-error"), "Your data couldn't be prepared. Check your connection, then reload the page.");
   });
-  indexing.then(
-    () => status(`Ready. Split into ${passages.length} ${passages.length === 1 ? "passage" : "passages"}.`),
-    () => {
-      if (!current()) return;
-      status("");
-      showError($("data-error"), "Your data couldn't be prepared. Check your connection, then reload the page.");
-    },
-  );
 }
 
 function addDocuments(added) {
@@ -117,7 +126,7 @@ function showDocuments() {
       return item;
     }),
   );
-  indexPassages(ownDocuments.flatMap((d) => d.passages));
+  useOwnDocuments();
 }
 
 let pdfjs;
@@ -352,7 +361,7 @@ const WAITING = {
 };
 
 async function askQuestion(question) {
-  if (!indexVersion || $("submit").disabled) return;
+  if ($("submit").disabled) return;
   $("question").value = "";
   const article = element("article");
   const answer = element("p", "answer waiting", "Searching your data");
@@ -363,6 +372,7 @@ async function askQuestion(question) {
   const version = indexVersion;
   try {
     await indexing;
+    if (version !== indexVersion) return; // the visitor switched data, which cleared the answers
     if (modelState !== "ready") {
       const [best, ...rest] = await run("search", { question });
       const explainWait = () => (answer.textContent = WAITING[modelState]);
@@ -375,7 +385,6 @@ async function askQuestion(question) {
         else await new Promise((resolve) => $("model-start").addEventListener("click", resolve, { once: true }));
         explainWait();
       }
-      // The visitor may have switched data while waiting.
       if (version !== indexVersion) return article.remove();
     }
 
